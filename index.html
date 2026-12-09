@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISEG Perú — Resultados Evaluación de Desempeño 2026</title>
+<style>
+body{margin:0;padding:20px;background:#141414;font-family:system-ui,sans-serif;display:flex;justify-content:center}
+.wrap{max-width:1150px;width:100%}
+*{box-sizing:border-box}
+.sh{background:#232323;border-radius:12px;overflow:hidden;font-family:system-ui,sans-serif;color:#e7e7e7}
+.hdr{background:#1c1c1c;padding:15px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #3a3a3a}
+.logo{font-size:22px;font-weight:700;color:#fff;letter-spacing:.15em}
+.hdiv{width:1px;height:32px;background:#3a3a3a}
+.htit{font-size:16px;font-weight:500;color:#fff}
+.hsub{font-size:13px;color:#c5c5c5;margin-top:2px}
+.login-wrap{min-height:420px;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.login-card{background:#2b2b2b;border-radius:14px;padding:36px 34px;max-width:380px;width:100%;text-align:center}
+.login-inp{width:100%;background:#1a1a1a;border:1px solid #454545;border-radius:8px;padding:12px 14px;color:#fff;font-size:14px;outline:none;margin-top:16px;margin-bottom:10px}
+.login-btn{width:100%;background:#2bd5c4;color:#00403a;border:none;border-radius:8px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+.login-err{color:#f07070;font-size:12.5px;margin-top:8px;min-height:16px}
+.tabs{display:flex;background:#1a1a1a;border-bottom:1px solid #3a3a3a}
+.tab{padding:11px 18px;font-size:14px;font-weight:500;color:#c5c5c5;cursor:pointer;border:none;background:none;border-bottom:2px solid transparent}
+.tab.on{color:#2bd5c4;border-bottom-color:#2bd5c4}
+.pg{display:none;padding:18px 20px}
+.pg.on{display:block}
+.card{background:#2b2b2b;border-radius:10px;padding:15px 17px;margin-bottom:11px}
+.kpi{background:#2b2b2b;border-radius:10px;padding:14px 16px}
+.klbl{font-size:12px;color:#c5c5c5;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.kval{font-size:26px;font-weight:500;color:#fff}
+.ksub{font-size:12px;color:#c5c5c5;margin-top:4px}
+.kv-t{color:#2bd5c4}.kv-r{color:#f07070}.kv-a{color:#f5c06a}
+.snum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#2bd5c4;color:#00403a;font-size:12px;font-weight:700;margin-right:8px}
+.st{font-size:12.5px;font-weight:500;color:#c5c5c5;text-transform:uppercase;letter-spacing:.08em;margin:15px 0 10px;display:flex;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.br{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bl{font-size:13px;color:#c5c5c5;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{flex:1;background:#4d4d4d;border-radius:4px;height:17px;overflow:hidden}
+.bf{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:6px}
+.bv{font-size:11px;font-weight:500}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;padding:7px 8px;color:#c5c5c5;font-size:11.5px;text-transform:uppercase;border-bottom:1px solid #3a3a3a}
+.tbl td{padding:7px 8px;color:#e7e7e7;border-bottom:1px solid #333;font-size:13px}
+.bdg{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px}
+.cat-exc{background:#0a1a3a;color:#6090e0}.cat-sup{background:#00403a;color:#2bd5c4}.cat-cum{background:#1a2a1a;color:#6dd56d}
+.cat-req{background:#3a2c10;color:#f5c06a}.cat-no{background:#3a1515;color:#f07070}
+.bt-act{background:#0a2a0a;color:#6dd56d}.bt-ces{background:#3a1515;color:#f07070}
+.bt-asc{background:#0a2a0a;color:#6dd56d;font-weight:700}
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:220px}
+.nc{border-radius:6px;padding:10px 4px;text-align:center;cursor:pointer;border:2px solid transparent}
+.nc.sel{border-color:#ffffff80}
+.nn{font-size:20px;font-weight:700;color:#fff}
+.nq{font-size:10px;color:rgba(255,255,255,.75)}
+.qd{background:#2b2b2b;border-radius:10px;padding:15px 17px;flex:1;max-height:460px;overflow-y:auto}
+.big{background:#2b2b2b;border-radius:12px;padding:19px 22px;margin-bottom:14px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.leg-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;margin-bottom:6px}
+.vchart{display:flex;align-items:flex-end;gap:12px;height:120px}
+.vbar-wrap{display:flex;flex-direction:column;align-items:center;flex:1;height:100%}
+.vbar-cont{flex:1;display:flex;flex-direction:column;justify-content:flex-end;width:100%}
+.vbar{border-radius:5px 5px 0 0;width:100%;display:flex;align-items:flex-start;justify-content:center;padding-top:4px;min-height:4px}
+.thtr{background:#4d4d4d;border-radius:5px;height:26px;overflow:hidden;margin:7px 0 6px}
+.thf{height:100%;background:#2bd5c4;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px}
+.delta-up{color:#6dd56d}.delta-down{color:#f07070}
+.bell-wrap{position:relative;flex:1;min-width:260px}
+.bell-tip{position:absolute;background:#111;border:1px solid #444;border-radius:6px;padding:7px 10px;font-size:11px;color:#fff;pointer-events:none;display:none;white-space:nowrap;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.bell-tip b{display:block;font-size:11.5px;margin-bottom:2px}
+.bell-dot{cursor:pointer}
+.srch-wrap{padding:11px 20px;background:#1a1a1a;border-bottom:1px solid #3a3a3a;display:flex;gap:10px;align-items:center;position:relative}
+.srch-inp{flex:1;background:#2b2b2b;border:1px solid #454545;border-radius:8px;padding:9px 14px;color:#fff;font-size:14px;outline:none;max-width:380px}
+.srch-res{background:#2b2b2b;border:1px solid #454545;border-radius:8px;padding:4px;max-height:280px;overflow-y:auto;position:absolute;z-index:200;width:380px;top:48px;left:20px;display:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.sri{padding:9px 11px;border-radius:5px;font-size:13px;color:#e7e7e7;line-height:1.4}
+.sri span{display:block;font-size:11.5px;color:#c5c5c5;margin-top:3px}
+.logoimg{height:30px;width:auto;display:block}
+.pbar{display:flex;align-items:center;gap:8px;padding:11px 20px;background:#1a1a1a;border-bottom:1px solid #3a3a3a}
+.pbtn{background:#2b2b2b;border:1px solid #454545;border-radius:20px;padding:6px 16px;font-size:13px;color:#c5c5c5;cursor:pointer}
+.pbtn.on{background:#00403a;border-color:#2bd5c4;color:#2bd5c4;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="sh" id="app">
+  <div class="hdr"><img class="logoimg" alt="ISEG" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVMAAABACAYAAACnfpT1AAAOVElEQVR42u2dffBncxXHX+d+v4v9YVnroSRsI8rDosIghJYwWONpQhlLUplRE1aSx1STbGGE0aARCSlrGA+FxFQ2bMbGRJ6GHSJ2l8X6fb/39Mc9n34f31l2v/fe/T7ce87MnZ3d/f2+D/fc8/6cx/cRVX0NmAgoICxdws8psIWIzFXVRERSShBVFSARkbb9/cPAnsDuwNbAusAEoNHFZ66jtIAmcIKIXKiqTRFpla0jVU2ALwAHANsD6wOruF4K6+1aETm8TL3l1HVium5F/zYe2ALYxmzy48B6wBrAysC4Gtlm+J7zmjl+WTr+LFVxBsptVd0C+AYwDVhnKZ/F5YOVXaaORETUdHQAMAPYzm9zxR6aDETFnJpUVScCnwf2AXYEJptDg9tm9n2bA6S8hnk6qwBnAccDK9h/p9EJIA6i/TMwEUlVdQT4OXBkBNgpkLhuhl7HnZHhFOAY4ECLCmPptMtaOzjNAVFgU0RaqroZcC0wJQp5GmakLv03MlXVCcAsYBfTT2JXw+/S0Ou4YSDaVtWtgJOBgyxsB2hHgJm4XQ4YmJoCW6q6gxnppChv1HQVDY63Yn/9jQHpaGRkLhXxRlV1EnA68LVIv8Gp8QNzUMHUwsa2hRK3Aqvb6ecgOlgS9HQaWbHJgbRauVE1/U4DfgpsGHmiidvjMhpJn09DVHU14MYISP30GzxjS1X1Y8B3/LCrXFifAg1VnQn8zoC0ZbnQhufAh8MzDd7OTLLWipYb6cB6pS1VPR4YMT25gVUkP6qqawG/Jms9bJtu3Q6HBUwjRW4PTHdvZ3BzaQakK5FVc9WLDpUC0g2A24BN8dTN0HqmoffxNFfBwKeB2sDmZM34DqbVAdINgbuAjSzacCAdtpxp1Ku4CTA1ys24DJ6EcH5TxvoKXYa7T7itqusAt0dA6lHhkHqmiRnlNDsNXZmDLx8qME2lDsJdSchbpsuh4CuWsrkJ2KRk29MOXUuNJgwFaPcDxMLN3q3Em566wbKkGe+yvMlxBb1bjzyWXcK9Gin7dS3/fTmwA+XlSIPtNaNm/jrKas0+FDRSOx0/WRKYtn1K6gOjjhH652E1yCbarjPDbbtalsnTSYAXOqaOyhiMORI4qqQcaRpFmom95lzgUeAJ4EVgQdncEAxuOuydZh/eVIG1gbVKANPUDPZ5sqb/JyOPrO4SZuX/bCFe2qci4xwRucXVkdNgMlKZMvqEPwpcENlMEb3Gr/GIHZi3isjj7r30XiYAKxUE0+D5XAicLiIL3PR6xx7VhYyoasOeNT/outBXSbSWIRqcCawWTTUVOaAbwN+Bc4FbAilK8IIjm1YcTJe7rNiRvM0LpJeKyAmBLMXtb8kGUBbXbIH3b1uKx8P8/rRB7U5GWFJkwjD87ls2u39B4Dg120tFJK2zjptD6CWFVqqXgBkWxtBPAl0Xl8HFUxXgbMohrH4COEJEHlJVCWDttkd/Z/MpVtgAuENEFtq4o1fyXVyWPHc/lax6n9crDdOJDwA7GZCOExH1SGMA+UxzyjOBLMXFxeV9o79vltCR8TdgLxF5w0B61G9vNTzTIKsXrXS6uFR8I8LGZAQmeaYM406Z/SMgdW+0QmAaPvOunXR+Li4u77GRQ8hW/7RzTjO1gcNF5GXbhuFAWrEwP5BvbKmqXxKRq1V1BVVt16QVQ90jd1laeG4Oxv7kaz8MXulMEbm/3xtSHUw/WN4puAo2zPdfrKqviMjtdSwwRK1HgwyuibXONFXV29J6F+JvxNgutSRHL+k84GzrlmkX2e9WF5Ps1xddQNavtnJOUA0/vypwm6peAVwPPEO1G8MVWCgiry2hUXpQQXWReTXu2fSWSGj7KMRvdAmmTeBCEVlQ1Cutk0fb7FOF8RXgP2S7t/N6qBL97tF2tSLWnaqC6SJVfR54CLgTuFNE5ndslxykvN00VV3bnrW6tLAFQHpQRK4L3mKPP8N2OXq61T73fOAqSxW0c3JwqOn9pBowSAmwsNnrOWMz+HdV9TGyfTNawqx/Gq1bqHpYsSKwBrCVHSAvqurVwEUiMi9akKYDAqY72lVHuZGM5CXp4UES3mdKjnxp6Cm9w4pOeQ/nYJeTgBNrouu3m30kHP4DsG8JRaOY4q0uSbn4APkIcAowXVXPEJFL49zZgHhpaQ3pD5vAwj6ysm2QA0zDz94W+E9LuA+LzT61oh5q+F6v9pPPdBbwIzLCk7JudF1apGLeyNDCsjZwiap+DjhGRN4cEEBNakqP2Owjj+skYM0cNtGwZ2m2RZFpCc9psyZg2kz6QCmWWvjwLHBzYKnGpegDq+YJHArcoaoT7V47z2v91sxMBMbnrGe8RNaoXzvWp6Ft2rcw4odRwcgVVw6ojpLNYt+squNtVYUPNdQLTFfpKNB2BaYisigUkfyWDjiYWlI7EZFHgYui8MKFUlaMjAI7AReHe+23pVayUs5KPmRti3VKmVVinDS1/sjvAnOcPHi5AOpRqnqgcVr6HiacCJxl3x3mYDosYGohhIrIW8DBwMsOqJS9mE2B81R1ZTu83EDqIYsLAOKIr/UeQqKTqBj1FLA32QhbyPt5vqYcDoPJwJft8HLvtB4e6RtRvlS7zLeuaTbp9jdsrFEhBBWRh4HPAbMtTBXzUl2pxYcajrUw3/PS9ZDXyca18xSv1iVrrXI2NoaQNSoC1CdVdWfgTOAExhLp7WgFbp16ScsK9bcEpojII33oPU1reCCGDpV+bYT9L92Pa4eDdwLwCfv9pOABrJFDNCx9prn7opsDtNK2bYb+DnCKqv7KAPVAsr45amiQlBCahxHBXcnW8iY9NvKkpvlqyIh8ej2unYjIYlV9OgLTbp+VnYH7SgC/JmPLM90z7UMOVaxt6jHgK6p6BrAnsJvNG68beaxUNO+1IhnjT0yJVlQ+1eNG7MBWdINd42pU1AhR1NMdB2MvWaP+wRjLfrcH336qem4BfYX3fBX4ib3uoHumYXhoCrBHHrsbOFIQS3y3bXJHRGQecKVdqGqe6Y5hkxEyIpPjzCCKrOgND8TkHldpg0HNFpEbqLH0qZjzlxzpogDEnwa2AWbnITsJ31dEXiFjjRomnuDDKgOmsZcaJcEb1kbVFpHXyRLsVZengBtV9UzgjBI81IkRcXAvp1tGAjk09Wt7S/vAjRDe769kRaiRLr3CQB/4LRH5YhFC78h2hyVKb5FxJFdzbYkZfatDQVUdP41HAAOV3pmqujlZ7riIhyp9BJSWquKrL3qWKktE5AVVnU2W/0y7eG4C7+xBqnqeiDycl4qv03YH3CPFntO0NjugQrM/1e4T1DAhZumOc4BpPhbq0mW4fhOwSw57CSTRF6rqToHfwXtPvdJahTDxcTImH/HJFBeWvRPkRrIG/kaXgBp6kncETrWIoum31cF06AsXIvIuPSYadhnu58ZC83nA73PSXCYWop+jqtNEZFRVx/nddTAd1g2kYtdqwHpOQOGSI2V0Qc7ipUQe7TWqOjUAqk9GOZgOo4wz73RvshG/toOpS5e8Fw+RkbDnmWaSqFXvZlU9WERGO1aNuzAgBShTigPEkg3iXVVdB/hBhdc+uCxX81IBvgfsk3N9SChmjQeuV9XvA2dZ5TuMd6denOozmFqF0Mk33v/+bAv8gmyLazqkkUQS+kyL9CzWUf1FbSPyTueq6s+Akxlb9tdtBBu6aE4DpqrqqSJyd/SsNqOf0T4OK9QPTEPeRVUPJ8sHuuc1lutaFfgMMNW8iSJA+n8G9T407AMssmqw95jm3D9PcRL2BDibrL1u4wI51FDI2g74o6reAlwC3C0ii90z7WsUK6mqnkg2Ouny/hMpSQmFiKc7eE57lY/fww7Ocd7Wtcz6bgD/BGYVZfmKyE8WqerRwL0dWzXJQeIS1ozva9e/VPVOMnKUuWS8xG8O2ZCGUpC7ojkg3IutgtM9VHidc1mh/cMFugGkAJhOtculO5klIjdbTSEtieLyflWdQUY+MmoHXJGDMhREN7breAOjV4H5qvr2MNmbTT9Nsu/QGEYwbdjnEAfT5UoHd0+Bk3dxQU/LPVK62sHUZGyxXZkUl00ROV9VNwWmFwTU+NlKI2+1Aaxll4f5LlRpEiYBHgXmFCj4vVTQQ/UWvO7tcnk4FmGx4lcN7PYtAVA7dVw4XB6AiFAcTF1YQh5IgMuCZ9JlISgYxNyIo9NluCejQpRwCNl01J4lAWpnSki8ad+FihUyngV+aUWgdk46t7n2Or61shojymIbLfYDrjcgbfu+NQdTlw/eQ3SiiCyy7QWaw5NpWtvLDU60Ui2aPmBURA4lK0g1cs7wuziYVlpC2HaFiPw2Lx9l1KcowMXAmxXmkq0doJL1siYichJwBDDfQLXlh6aDqcsYkN4LfL1oa40ZXSIiz5M1fje8Ab86IX80JXUNsC1wG1ktJfFV6w6m1DhH2jIg/RNwgIXnWnSKJvQpAucDs+w9Rv2WVwZUQ9vUkyKyD3AU8O+oZbHtnqqDaZ1ANLGH/0pgLxGZX3R6Zgnvo8BhwF1R0cJzbNUA1JaqJvbMXEW2zXYG8JxFI0nUB+vFKgdTqtLulEYgFkD0OeAIEZkuIm9bT2m6HIiqF5H1J15mRtaICl6pG9lw51GjsH+hiPyYbPXxscADvLcHNuTO2x261zqDab/7wmrbl1ZwzDSA2KPAt4GtReQa8y6WC5mJVfdFRBaLyHHAXpZS0Mh7cT0OuT1Y2C8RqF4uIp8FtiZjjboHeC2aeIp1L3XVVxN4h2xcMF3GG6HRqVSG57MYeJcsB+fjpCy1uDSfLJ/1IHAHcF8glLC8V6sHjd9iRanbgdtVdVcyRqIdgPWBCa4qioyTrmA20e9+1Ha0rrktInOAOcC5qroesKUB7GbAZGAd0/1KNYp6wzDL2/8D2zph77tShRwAAAAASUVORK5CYII="><div class="hdiv"></div><div><div class="htit">Evaluación de Desempeño 2026</div><div class="hsub" id="hsub">Resultados generales · ISEG Perú</div></div></div>
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div style="font-size:34px;margin-bottom:10px">🔒</div>
+      <div style="font-size:16px;font-weight:600;color:#fff;margin-bottom:6px">Acceso con contraseña</div>
+      <div style="font-size:12.5px;color:#c5c5c5">Ingresa la contraseña de acceso</div>
+      <input class="login-inp" id="passInp" type="password" placeholder="Contraseña" onkeydown="if(event.key==='Enter')doLogin()"/>
+      <button class="login-btn" onclick="doLogin()">Ingresar</button>
+      <div class="login-err" id="loginErr"></div>
+    </div>
+  </div>
+  <div id="dashScreen" style="display:none">
+    <div class="pbar"><span style="font-size:12px;color:#c5c5c5;text-transform:uppercase;letter-spacing:.08em">Periodo</span><button class="pbtn" id="pb2" onclick="setPeriodo('2026-2')">2026 - 2</button><button class="pbtn" id="pb1" onclick="setPeriodo('2026-1')">2026 - 1</button></div>
+    <div class="srch-wrap">
+      <span style="font-size:16px;color:#c5c5c5">🔍</span>
+      <input class="srch-inp" id="gs" placeholder="Buscar colaborador por nombre..." oninput="doSearch(this.value)" onblur="setTimeout(()=>{document.getElementById('gr').style.display='none'},200)"/>
+      <div id="gr" class="srch-res"></div>
+    </div>
+    <div class="tabs" id="tabsBar"></div>
+    <div id="p1" class="pg on"></div>
+    <div id="p2" class="pg"></div>
+    <div id="p3" class="pg"></div>
+    <div id="p4" class="pg"></div>
+    <div id="p5" class="pg"></div>
+  </div>
+</div>
+</div>
+<script>
+function getCat(p){
+  if(p>=95)return{l:'Resultado Excepcional',c:'cat-exc'};
+  if(p>=85)return{l:'Supera las Expectativas',c:'cat-sup'};
+  if(p>=70)return{l:'Cumple con lo Esperado',c:'cat-cum'};
+  if(p>=40)return{l:'Requiere Mejora',c:'cat-req'};
+  return{l:'No Cumple con el Estándar',c:'cat-no'};
+}
+const QCOLS={9:"#2bd5c4",8:"#3ab8aa",7:"#5dcaa5",6:"#d4a832",5:"#b89030",4:"#a08030",3:"#c05858",2:"#a84848",1:"#8a2828"};
+const QDESC={9:"Alto en objetivos y competencias.",8:"Alto en competencias, medio en objetivos.",7:"Alto en objetivos, medio en competencias.",6:"Desempeño medio en ambas.",3:"Bajo en ambas — zona de atención.",1:"Bajo en ambas — caso crítico."};
+
+
+
+
+const ACCESO_PUBLICO = false; // false = pide una contraseña (CLAVE_UNICA) antes de mostrar los datos
+const CLAVE_UNICA = 'desempeño2026';
+let PERIODO = '2026-2';
+function buildTabs(){
+  const bar = document.getElementById('tabsBar');
+  if(PERIODO==='2026-1'){
+    bar.innerHTML = `
+      <button class="tab on" onclick="sp('p1')">① Diagnóstico</button>
+      <button class="tab" onclick="sp('p2')">② Nine box</button>
+      <button class="tab" onclick="sp('p3')">③ Cesados</button>
+      <button class="tab" onclick="sp('p4')">④ Plan 45 días</button>
+      <button class="tab" onclick="sp('p5')">⑤ Voz Top Talent</button>`;
+  } else {
+    bar.innerHTML = `
+      <button class="tab on" onclick="sp('p1')">① Diagnóstico</button>
+      <button class="tab" onclick="sp('p2')">② Nine box</button>
+      <button class="tab" onclick="sp('p3')">③ Cesados</button>
+      ${VANE?'<button class="tab" onclick="sp(\'p4\')">④ Plan 45 días</button>':''}
+      <button class="tab" onclick="sp('p5')">⑤ Voz Top Talent</button>`;
+  }
+}
+function doLogin(){
+  const pass = document.getElementById('passInp').value.trim();
+  const err = document.getElementById('loginErr');
+  if(!CLAVE_UNICA || (pass!==CLAVE_UNICA && pass!==CLAVE_UNICA.replace('ñ','n'))){ err.textContent = 'Contraseña incorrecta.'; return; }
+  err.textContent = '';
+  entrar();
+}
+function entrar(){
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('dashScreen').style.display = 'block';
+  setPeriodo('2026-2');
+}
+function setPeriodo(p){
+  PERIODO = p;
+  document.getElementById('pb1').classList.toggle('on', p==='2026-1');
+  document.getElementById('pb2').classList.toggle('on', p==='2026-2');
+  document.getElementById('gs').value=''; document.getElementById('gr').style.display='none';
+  ['p3','p4','p5'].forEach(id=>{ document.getElementById(id).innerHTML=''; });
+  buildTabs(); buildSearchIndex();
+  if(p==='2026-1'){
+    BELL_CATS = BELL_1;
+    renderDiagnosticoGeneral(true); renderNineBoxFull(); renderCesados(); renderPlan45(); renderVozTalento();
+  } else {
+    renderDiag2(); renderNine2(); renderCes2(); if(VANE) renderPlan2(); renderVoz2();
+  }
+  sp('p1');
+}
+function buildSearchIndex(){
+  let idx = [];
+  if(PERIODO==='2026-1'){
+    [9,8,7,6,3,1].forEach(q=>{
+      (FULL_Q[q]||[]).forEach(p=>idx.push({n:p[0],c:p[1],p26:p[2],p25:p[3],ces:p[4],ind:p[5],asc:p[6],q}));
+    });
+  } else {
+    D2.forEach(p=>idx.push({n:p[0],c:p[1],a:p[2],p26:p[3],o:p[4],k:p[5],q:p[6],ck:p[7]}));
+  }
+  window._searchIdx = idx;
+}
+function doSearch(val){
+  const res = document.getElementById('gr');
+  if(!val || val.length<2){ res.style.display='none'; return; }
+  const hits = (window._searchIdx||[]).filter(p=>p.n.toLowerCase().includes(val.toLowerCase())).slice(0,10);
+  if(!hits.length){ res.style.display='none'; return; }
+  res.style.display='block';
+  res.innerHTML = hits.map(p=>{
+    if(PERIODO==='2026-2'){
+      const ct = CATS2[p.ck];
+      return `<div class="sri"><strong>${p.n}</strong><span>${p.c} · ${p.a} · Q${p.q} · Objetivos ${p.o}% · Competencias ${p.k}% → ${p.p26}% · <span class="bdg ${ct.c}" style="font-size:10px">${ct.l}</span></span></div>`;
+    }
+    const cat26 = getCat(p.p26);
+    const p25txt = (p.p25===null||p.p25===undefined) ? '-' : `${p.p25}%`;
+    let arrow = '';
+    if(p.p25!==null && p.p25!==undefined){
+      if(p.p26>p.p25) arrow = ' <span style="color:#6dd56d">▲</span>';
+      else if(p.p26<p.p25) arrow = ' <span style="color:#f07070">▼</span>';
+    }
+    return `<div class="sri"><strong>${p.n}</strong><span>${p.c} · Q${p.q} · 2025: ${p25txt} → 2026: ${p.p26}%${arrow} · <span class="bdg ${cat26.c}" style="font-size:10px">${cat26.l}</span></span></div>`;
+  }).join('');
+}
+
+// ===== CAMPANA DE GAUSS (distribución de resultados) =====
+function bellCurveSVG(){
+  const cats = BELL_CATS;
+  const W=280, H=100, pad=18;
+  const maxPct = 55;
+  const pts = cats.map((c,i)=>{
+    const x = pad + i*((W-2*pad)/(cats.length-1));
+    const y = H - pad - (c.pct/maxPct)*(H-2*pad-14);
+    return {x,y,...c};
+  });
+  // Smooth path (catmull-rom to bezier approx)
+  function smoothPath(pts){
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for(let i=0;i<pts.length-1;i++){
+      const p0 = pts[i-1]||pts[i];
+      const p1 = pts[i];
+      const p2 = pts[i+1];
+      const p3 = pts[i+2]||p2;
+      const cp1x = p1.x + (p2.x-p0.x)/6;
+      const cp1y = p1.y + (p2.y-p0.y)/6;
+      const cp2x = p2.x - (p3.x-p1.x)/6;
+      const cp2y = p2.y - (p3.y-p1.y)/6;
+      d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`;
+    }
+    return d;
+  }
+  const path = smoothPath(pts);
+  const dots = pts.map((p,i)=>`<circle class="bell-dot" cx="${p.x}" cy="${p.y}" r="4" fill="#2bd5c4" onmouseenter="showBellTip(event,${i})" onmouseleave="hideBellTip()" onclick="showBellTip(event,${i})"></circle>`).join('');
+  return `
+    <div style="font-size:11px;color:#c5c5c5;margin-bottom:4px;display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;background:#2bd5c4;border-radius:2px;display:inline-block"></span>Resultado final</div>
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+      <path d="${path}" fill="none" stroke="#2bd5c4" stroke-width="2.2"/>
+      ${dots}
+    </svg>
+    <div id="bellTip" class="bell-tip"></div>
+  `;
+}
+let BELL_CATS = [
+  {l:'No cumple con el estándar', pct:0.33, n:1},
+  {l:'Requiere mejora', pct:35.5, n:109},
+  {l:'Cumple con lo esperado en el puesto', pct:52.12, n:160},
+  {l:'Supera las expectativas del puesto', pct:12.05, n:37},
+  {l:'Resultados excepcionales constantes', pct:0, n:0},
+];
+function showBellTip(ev, i){
+  const c = BELL_CATS[i];
+  const tip = document.getElementById('bellTip');
+  if(!tip) return;
+  tip.innerHTML = `<b>${c.l}</b>Resultado final: ${c.pct}%<br>${c.n} colaboradores`;
+  tip.style.display = 'block';
+  const wrap = ev.target.closest('.bell-wrap');
+  const rect = ev.target.getBoundingClientRect();
+  const wrapRect = wrap.getBoundingClientRect();
+  tip.style.left = Math.min(Math.max((rect.left-wrapRect.left)-40,0), wrapRect.width-140) + 'px';
+  tip.style.top = (rect.top-wrapRect.top-58) + 'px';
+}
+function hideBellTip(){
+  const tip = document.getElementById('bellTip');
+  if(tip) tip.style.display='none';
+}
+
+// ===== HOJA 1: DIAGNÓSTICO GENERAL (igual para todos) =====
+function renderDiagnosticoGeneral(isFull){
+  document.getElementById('p1').innerHTML = `
+    <div class="card"><div style="font-size:15px;font-weight:600;color:#fff;margin-bottom:11px">Escala de calificaciones</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px">
+        <div class="leg-row" style="background:#0a1a3a"><div style="width:11px;height:11px;border-radius:50%;background:#6090e0"></div><div style="font-size:13px;font-weight:500;color:#6090e0;flex:1">Resultado Excepcional</div><div style="font-size:12px;color:#c5c5c5">95–100%</div></div>
+        <div class="leg-row" style="background:#082018"><div style="width:11px;height:11px;border-radius:50%;background:#2bd5c4"></div><div style="font-size:13px;font-weight:500;color:#2bd5c4;flex:1">Supera las Expectativas</div><div style="font-size:12px;color:#c5c5c5">85–94%</div></div>
+        <div class="leg-row" style="background:#0a1e0a"><div style="width:11px;height:11px;border-radius:50%;background:#6dd56d"></div><div style="font-size:13px;font-weight:500;color:#6dd56d;flex:1">Cumple con lo Esperado</div><div style="font-size:12px;color:#c5c5c5">70–84%</div></div>
+        <div class="leg-row" style="background:#201808"><div style="width:11px;height:11px;border-radius:50%;background:#f5c06a"></div><div style="font-size:13px;font-weight:500;color:#f5c06a;flex:1">Requiere Mejora</div><div style="font-size:12px;color:#c5c5c5">40–69%</div></div>
+        <div class="leg-row" style="background:#1a0808"><div style="width:11px;height:11px;border-radius:50%;background:#f07070"></div><div style="font-size:13px;font-weight:500;color:#f07070;flex:1">No Cumple</div><div style="font-size:12px;color:#c5c5c5">0–39%</div></div>
+      </div>
+    </div>
+    <div class="big">
+      <div style="text-align:center;min-width:140px"><div style="font-size:12px;color:#2bd5c4;font-weight:500">RESULTADO 2026</div><div style="font-size:52px;font-weight:700;color:#2bd5c4;line-height:1">72.8%</div><div style="font-size:13px;color:#c5c5c5;margin-top:5px">316 evaluados</div></div>
+      <div style="width:1px;height:80px;background:#454545"></div>
+      <div style="flex:1;min-width:220px"><div style="font-size:16px;font-weight:600;color:#fff;margin-bottom:6px">Cumple con lo Esperado</div>
+        <div style="font-size:13px;color:#c5c5c5;line-height:1.6">Categoría <strong style="color:#6dd56d">Cumple con lo Esperado</strong> (70–84%). Brecha interna: competencias (71.2%) vs objetivos (75.1%).</div>
+        <div style="font-size:12.5px;color:#c5c5c5;line-height:1.6;margin-top:9px;padding-top:9px;border-top:1px solid #454545">Comparado con 2025: <strong style="color:#f5c06a">Requiere Mejora</strong> (69.1%)</div>
+        <div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap">
+          <div style="background:#0a2a0a;border-radius:7px;padding:6px 15px;font-size:13px;color:#6dd56d;font-weight:500">▲ +3.7pp vs 2025</div>
+        </div>
+      </div>
+      ${isFull ? `<div style="width:1px;height:80px;background:#454545"></div><div class="bell-wrap">${bellCurveSVG()}</div>` : ''}
+    </div>
+    <div class="st"><span class="snum">1</span>Comparativa 2025 → 2026</div>
+    <div class="card">
+      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end">
+        <div style="flex:1;min-width:90px"><div style="font-size:11.5px;color:#c5c5c5;text-align:center;margin-bottom:8px">Evaluados</div>
+          <div class="vchart" style="gap:8px"><div class="vbar-wrap"><div class="vbar-cont"><div class="vbar" style="height:73%;background:#4a8f87"><span style="font-size:11px;color:#c9f2ed">232</span></div></div><div style="font-size:11px;color:#c5c5c5;text-align:center;margin-top:4px">2025</div></div><div class="vbar-wrap"><div class="vbar-cont"><div class="vbar" style="height:100%;background:#2bd5c4"><span style="font-size:11px;color:#00403a">316</span></div></div><div style="font-size:11px;color:#2bd5c4;text-align:center;margin-top:4px">2026</div></div></div></div>
+        <div style="flex:1;min-width:90px"><div style="font-size:11.5px;color:#c5c5c5;text-align:center;margin-bottom:8px">Objetivos %</div>
+          <div class="vchart" style="gap:8px"><div class="vbar-wrap"><div class="vbar-cont"><div class="vbar" style="height:97%;background:#4a8f87"><span style="font-size:11px;color:#c9f2ed">73.1%</span></div></div><div style="font-size:11px;color:#c5c5c5;text-align:center;margin-top:4px">2025</div></div><div class="vbar-wrap"><div class="vbar-cont"><div class="vbar" style="height:100%;background:#2bd5c4"><span style="font-size:11px;color:#00403a">75.1%</span></div></div><div style="font-size:11px;color:#2bd5c4;text-align:center;margin-top:4px">2026</div></div></div></div>
+        <div style="flex:1;min-width:90px"><div style="font-size:11.5px;color:#c5c5c5;text-align:center;margin-bottom:8px">Competencias %</div>
+          <div class="vchart" style="gap:8px"><div class="vbar-wrap"><div class="vbar-cont"><div class="vbar" style="height:93%;background:#4a8f87"><span style="font-size:11px;color:#c9f2ed">66.5%</span></div></div><div style="font-size:11px;color:#c5c5c5;text-align:center;margin-top:4px">2025</div></div><div class="vbar-wrap"><div class="vbar-cont"><div class="vbar" style="height:100%;background:#2bd5c4"><span style="font-size:11px;color:#00403a">71.2%</span></div></div><div style="font-size:11px;color:#2bd5c4;text-align:center;margin-top:4px">2026</div></div></div></div>
+        <div style="flex:1;min-width:90px"><div style="font-size:11.5px;color:#c5c5c5;text-align:center;margin-bottom:8px">Resultado general</div>
+          <div class="vchart" style="gap:8px"><div class="vbar-wrap"><div class="vbar-cont"><div class="vbar" style="height:95%;background:#f5c06a"><span style="font-size:11px;color:#3a2c10">69.1%</span></div></div><div style="font-size:11px;color:#f5c06a;text-align:center;margin-top:4px">2025</div></div><div class="vbar-wrap"><div class="vbar-cont"><div class="vbar" style="height:100%;background:#2bd5c4"><span style="font-size:11px;color:#00403a">72.8%</span></div></div><div style="font-size:11px;color:#2bd5c4;text-align:center;margin-top:4px">2026</div></div></div></div>
+      </div>
+      <div style="font-size:12px;color:#c5c5c5;margin-top:10px;padding-top:9px;border-top:1px solid #454545">La evaluación 2026 incorporó metodología 270° por primera vez</div>
+    </div>
+    <div class="st"><span class="snum">2</span>KPIs generales</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:9px;margin-bottom:14px">
+      <div class="kpi"><div class="klbl">Evaluados</div><div class="kval kv-t">307/316</div><div class="ksub">con resultado líder</div></div>
+      <div class="kpi"><div class="klbl">Alcance</div><div class="kval kv-t">97.2%</div><div class="ksub">del proceso</div></div>
+      <div class="kpi"><div class="klbl">Activos</div><div class="kval">285</div><div class="ksub">de 315 · 1 en licencia</div></div>
+      <div class="kpi"><div class="klbl">Cesados</div><div class="kval kv-r">29</div><div class="ksub">en el ciclo</div></div>
+      <div class="kpi"><div class="klbl">Top Talent</div><div class="kval kv-t">17</div><div class="ksub">cuadrante 9</div></div>
+      <div class="kpi"><div class="klbl">Zona atención</div><div class="kval kv-r">15</div><div class="ksub">plan 45 días</div></div>
+    </div>
+    <div class="st"><span class="snum">3</span>Resultado por área</div>
+    <div class="card">
+      <div class="g2" style="gap:16px">
+        <div><div style="font-size:13px;color:#2bd5c4;font-weight:500;margin-bottom:8px">MEJORES</div>
+          <div class="br"><span class="bl" style="width:155px">SGI · 7 pers.</span><div class="bt"><div class="bf" style="width:81%;background:#2bd5c4"><span class="bv" style="color:#00403a">81.1%</span></div></div></div>
+          <div class="br"><span class="bl" style="width:155px">Plus Adm. · 11 pers.</span><div class="bt"><div class="bf" style="width:81%;background:#2bd5c4"><span class="bv" style="color:#00403a">81.0%</span></div></div></div>
+          <div class="br"><span class="bl" style="width:155px">Bienestar · 6 pers.</span><div class="bt"><div class="bf" style="width:79%;background:#3ab8aa"><span class="bv" style="color:#c9f2ed">79.3%</span></div></div></div>
+          <div class="br"><span class="bl" style="width:155px">Com. Interna · 6 pers.</span><div class="bt"><div class="bf" style="width:79%;background:#3ab8aa"><span class="bv" style="color:#c9f2ed">78.8%</span></div></div></div></div>
+        <div>
+          <div style="font-size:13px;color:#f07070;font-weight:500;margin-bottom:8px">MÁS BAJAS</div>
+          <div class="br"><span class="bl" style="width:205px">Gestión Personal y Comp. · 22 pers.</span><div class="bt"><div class="bf" style="width:66%;background:#f5c06a"><span class="bv" style="color:#3a2c10">65.8%</span></div></div></div>
+          <div class="br"><span class="bl" style="width:205px">Contabilidad · 6 pers.</span><div class="bt"><div class="bf" style="width:60%;background:#f07070"><span class="bv" style="color:#1a0a0a">59.8%</span></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="st"><span class="snum">4</span>Termómetro de Feedback</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div><div style="font-size:15px;font-weight:500;color:#fff">Alcance del proceso</div></div>
+        <div style="font-size:28px;font-weight:700;color:#2bd5c4">75.5%</div>
+      </div>
+      <div class="thtr"><div class="thf" style="width:75.5%"><span style="font-size:12px;color:#00403a">225 de 298</span></div></div>
+      <div style="font-size:13px;color:#f07070">73 no recibieron feedback</div>
+      <div style="font-size:12px;color:#c5c5c5;margin-top:5px;margin-bottom:12px">↳ 50 activos · 22 cesados · 1 en licencia</div>
+      <div class="g3" style="gap:10px">
+        <div style="background:#333;border-radius:8px;padding:12px;text-align:center"><div style="font-size:21px;font-weight:500;color:#2bd5c4">4.58/5</div><div style="font-size:12px;color:#c5c5c5;margin-top:3px">Experiencia</div></div>
+        <div style="background:#333;border-radius:8px;padding:12px;text-align:center"><div style="font-size:21px;font-weight:500;color:#2bd5c4">83.3%</div><div style="font-size:12px;color:#c5c5c5;margin-top:3px">Claro y útil</div></div>
+        <div style="background:#333;border-radius:8px;padding:12px;text-align:center"><div style="font-size:21px;font-weight:500;color:#2bd5c4">93.1%</div><div style="font-size:12px;color:#c5c5c5;margin-top:3px">Ayuda a mejorar</div></div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== HOJA 2 (ÁREA): filtrada =====
+function renderNineBoxArea(area){
+  const ppl = area.ppl;
+  const counts = {};
+  ppl.forEach(p=>{ counts[p[6]] = (counts[p[6]]||0)+1; });
+  const QORD=[[5,8,9],[2,6,7],[1,3,4]];
+  let ngHtml = '<div class="ng">';
+  QORD.forEach(row=>row.forEach(q=>{
+    const n = counts[q]||0;
+    ngHtml += `<div class="nc" style="background:${QCOLS[q]}" onclick="showQArea(${q})"><div class="nn">${n}</div><div class="nq">Q${q}</div></div>`;
+  }));
+  ngHtml += '</div>';
+
+  const cat26 = getCat(area.avg26);
+  const cat25 = getCat(area.avg25);
+  const delta = +(area.avg26-area.avg25).toFixed(1);
+  const deltaCls = delta>=0 ? 'delta-up' : 'delta-down';
+  const deltaSign = delta>=0?'+':'';
+  const arrow = delta>=0 ? '▲' : '▼';
+
+  document.getElementById('p2').innerHTML = `
+    <div class="card" style="background:#0a1a18;border:1px solid #2bd5c4"><div style="font-size:14px;font-weight:600;color:#2bd5c4;margin-bottom:5px">① Nine Box — ${area.nombre}</div>
+      <div style="font-size:13px;color:#c5c5c5;line-height:1.6">Posiciona a cada colaborador de tu área según <strong style="color:#fff">objetivos</strong> (horizontal) y <strong style="color:#fff">competencias</strong> (vertical).</div>
+    </div>
+    <div class="st" style="margin-top:0"><span class="snum">2</span>Matriz interactiva</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <div style="flex-shrink:0">${ngHtml}
+        <div style="margin-top:10px;font-size:10.5px;color:#c5c5c5">♾ Indeterminado</div>
+      </div>
+      <div class="qd" id="qdBox"><div style="font-size:14px;color:#c5c5c5">Selecciona un cuadrante para ver el detalle</div></div>
+    </div>
+    <div class="st"><span class="snum">3</span>Resultado final del área — evolución 2025 → 2026</div>
+    <div class="card">
+      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end">
+        <div style="flex:1;min-width:120px">
+          <div class="vchart" style="gap:14px;height:110px">
+            <div class="vbar-wrap"><div class="vbar-cont"><div class="vbar" style="height:${(area.avg25/Math.max(area.avg25,area.avg26)*100).toFixed(0)}%;background:#7a7a7a"><span style="font-size:12px;color:#fff">${area.avg25}%</span></div></div><div style="font-size:12px;color:#c5c5c5;text-align:center;margin-top:5px">2025<br><span style="font-size:10px">${area.n25} pers.</span></div></div>
+            <div class="vbar-wrap"><div class="vbar-cont"><div class="vbar" style="height:${(area.avg26/Math.max(area.avg25,area.avg26)*100).toFixed(0)}%;background:#2bd5c4"><span style="font-size:12px;color:#00403a">${area.avg26}%</span></div></div><div style="font-size:12px;color:#2bd5c4;text-align:center;margin-top:5px">2026<br><span style="font-size:10px">${area.n26} pers.</span></div></div>
+          </div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:26px;font-weight:700" class="${deltaCls}">${arrow} ${deltaSign}${delta}pp</div>
+          <div style="font-size:11.5px;color:#c5c5c5;margin-top:4px">${delta>=0?'El área mejoró':'El área bajó'} respecto a 2025</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div><span class="bdg ${cat25.c}" style="font-size:11px">2025: ${cat25.l}</span></div>
+          <div><span class="bdg ${cat26.c}" style="font-size:11px">2026: ${cat26.l}</span></div>
+        </div>
+      </div>
+    </div>
+  `;
+  window._currentPpl = ppl;
+}
+function showQArea(q){
+  const ppl = window._currentPpl.filter(p=>p[6]===q).sort((a,b)=>b[2]-a[2]);
+  renderQTable(ppl, q, 'qdBox');
+}
+
+// ===== HOJA 2 (FULL): compañía completa =====
+const FULL_Q = {
+  9:[["Ligia Elena Lara Hernandez", "Analista De Gestión Operativa / 12 Hrs", 94.3, 72.2, 0, 0, 0], ["Ysabel Rodulfo Rodulfo", "Asistente Corporativa", 94.1, null, 0, 0, 0], ["Juan Carlos Idanez Salguero", "Jefe Corporativo De Cultura Y Desarrollo", 91.8, 82.0, 0, 1, 1], ["Gabriel Fernando Cavero Imuda", "Analista De Cga", 91.8, null, 0, 1, 0], ["Shusua Sofia Izquierdo Carrasco", "Coordinador(a) De Seguridad Electronica / N1", 91.4, 82.2, 0, 0, 1], ["Luis Antonio Osco Bazalar", "Analista De Gestión Operativa / 12 Hrs", 90.7, 63.0, 0, 1, 0], ["Jannet Nancy Torres Mendoza", "Asistente De Bienestar", 90.0, null, 0, 0, 0], ["Jhonatan Fidel Castro Arotuma", "Analista De Gestión Operativa / 12 Hrs", 89.8, null, 0, 1, 0], ["Almendra Gianella Ortega Cruz", "Asistente De Bienestar", 89.1, null, 0, 0, 0], ["Lucero Edith Bustamante Rimarachin", "Asistente De Bienestar", 88.4, 57.2, 0, 1, 1], ["Sandro Sebastian Begazo Carrion", "Analista De Seguridad Electrónica", 87.7, null, 0, 0, 0], ["Mario Kelmer Andi Chujutalli", "Supervisor(a) De Provincia / N1", 87.6, null, 1, 0, 0], ["Juan Diego Fernando Gutierrez Riveros", "Coordinador(a) De Cuenta / Sn2", 87.5, 89.2, 0, 0, 0], ["David Edmundo Calderon Solano", "Coordinador(a) De Cuenta / Sn2", 87.3, null, 0, 1, 0], ["Marco Enrique Cabanillas Palomino", "Analista De Seguridad Electrónica", 86.7, 84.5, 0, 0, 0], ["Carlos Freitez Rico", "Coordinador(a) De Cuenta / Sn2", 86.5, 53.0, 0, 0, 0], ["Carlos Alberto Cardenas Solis", "Coordinador(a) De Cuenta / Sn4", 85.9, 76.3, 0, 1, 0]],
+  8:[["Renzo Alejandro Sanchez Minga", "Analista De Gestión Operativa / 12 Hrs", 90.0, 62.8, 0, 1, 0], ["Edith Mercedes Valencia Caycho", "Coordinador(a) De Cuenta / Sn2", 88.4, 90.8, 0, 0, 0], ["Irving Javier Esquivel Rodriguez", "Asistente De Atracción Del Talento Humano", 88.3, null, 0, 0, 0], ["Christian Amador Rodriguez Torres", "Analista De Atracción Del Talento Humano", 87.8, 81.8, 0, 1, 0], ["Vladimir Socrates Ccoyllo Ccohua", "Analista De Seguridad Electrónica", 87.1, 86.2, 0, 1, 0], ["Jorge Armando Villegas Carrasco", "Coordinador(a) De Cuenta / Sn5", 86.3, null, 0, 0, 0], ["Geraldine Zarumi Caceres Torres", "Enfermero(a) Ocupacional", 86.3, 85.4, 0, 0, 0], ["Erik Josset Challco Chapilliquen", "Auxiliar De Atracción Del Talento Humano", 85.5, null, 0, 0, 0], ["Wendy Barrios Lazarte", "Supervisor(a) De Cuenta / N1", 85.5, null, 0, 0, 0], ["Manuel Enrique Salazar Guzman", "Coordinador(a) De Cuenta / Sn2", 85.5, 75.1, 0, 1, 0], ["Yanelly Lorena Calderon Rojas", "Asistente De Atracción Del Talento Humano", 85.1, null, 0, 0, 0], ["Leonar Ali Pozo Reategui", "Coordinador(a) De Cuenta / Sn2", 85.0, 65.5, 0, 0, 0], ["Carlos Alberto Ayala Perez", "Coordinador(a) De Cuenta / Sn2", 84.9, 73.4, 0, 1, 0], ["Enrique Fernando Sayers Reyes", "Asistente De Almacén", 84.7, 63.3, 0, 1, 0], ["Cruhis Anthony Torres Gonzales", "Analista De Control De Gestion", 84.7, null, 1, 0, 0], ["Edgar Prado Quispe", "Coordinador (a) De Operaciones", 84.4, null, 0, 1, 0], ["Gaston Eduardo Jauregui Ramos", "Medico Ocupacional", 83.9, 84.6, 1, 0, 0], ["Leo Hurtado Ochoa", "Auxiliar De Desarrollo Y Cultura Organizacional", 83.9, null, 0, 0, 1], ["Gustavo Francisco Cuadros Felix", "Analista De Control De Gestion", 83.2, null, 1, 0, 0], ["Nicolas Jose Carlos Chumbes Chanca", "Asistente De Almacén", 83.1, 71.5, 0, 0, 0], ["Yaneth Capia Condori", "Auxiliar De Atracción Del Talento Humano", 83.1, null, 0, 0, 0], ["Vanessa Frisel Rengifo Zevallos", "Analista De Atracción Del Talento Humano", 83.0, 80.8, 0, 1, 0], ["Cristian Danilo Sanchez Blanco", "Supervisor(a) De Cuenta / N1", 81.5, 60.9, 0, 1, 0], ["Norma Elizabeth Iriarte Zegarra", "Asistente De Retención Del Talento Humano", 79.9, 82.2, 0, 1, 0], ["Lidia Rodriguez Cruz", "Asistente De Retención Del Talento Humano", 79.3, 86.7, 0, 1, 0]],
+  7:[["Jhonatan Dennis Linares Linares", "Coordinador(a) De Control De Gestión", 87.0, 87.0, 0, 0, 1], ["Katherine Camila Melo Fernandez", "Auxiliar De Comunicacion Interna", 87.0, null, 0, 1, 0], ["Luis Angel Crisostomo Huamani", "Auxiliar De Seguridad Electronica", 87.0, null, 0, 0, 0], ["Jorge Leonel Aiquipa Vasquez", "Coordinador (a) De Comunicacion Interna Y Marketing", 85.8, 63.4, 0, 1, 0], ["Julio Alejandro Diaz Estica", "Jefe De Auditoria Y Disciplina Operativa", 85.5, 81.7, 0, 0, 0], ["Gianella Alexandra Chilca Sueros", "Auxiliar De Comunicacion Interna", 85.4, null, 0, 1, 0], ["Jacomo Renzo Carrillo Saenz", "Analista De Gestión Operativa / 12 Hrs", 85.3, null, 0, 0, 0], ["Angie Dayane Giraldo Medina", "Analista De Comunicación Interna", 82.8, 85.0, 0, 1, 0], ["Roxana Siapo Burgos", "Asistente Administrativo / Sn4", 82.7, 74.7, 0, 1, 0], ["Jeordino Gonzales Capinoa", "Coordinador(a) De Cuenta / Sn2", 82.0, 70.6, 0, 0, 0], ["Yasser Fernando Jara De La Puente", "Gerente De Proyectos", 81.7, null, 0, 1, 0], ["Carlos Alberto Pacheco Chauca", "Supervisor(a) De Gestión Operativa / 08 Hrs", 80.9, 58.0, 0, 0, 0], ["Diego Alonzo Raya Conde", "Analista De Seguridad Electrónica", 80.7, null, 0, 0, 0], ["Anderson Diego Chavez Garro", "Analista De Sistema De Gestión Integrado Y Sostenibilidad", 80.4, 80.4, 0, 1, 0], ["Carlos Arturo Nolasco Sullca", "Analista De Gestión Operativa / 12 Hrs", 79.7, null, 0, 0, 0], ["Danny David Morales Feijoo", "Analista De Compensaciones", 78.9, 71.8, 0, 1, 0], ["Rodolfo Sandoval Villacorta", "Coordinador(a) De Cuenta / Sn5", 78.7, null, 0, 1, 0], ["Jeison Ivan Vasquez Valdivia", "Analista De Gestión Operativa / 12 Hrs", 78.5, 67.2, 0, 1, 0], ["Karina Milagros Alejandrina Becerra Flores", "Analista De Compensaciones", 75.9, 61.2, 0, 1, 0], ["Jesus Demetrio Moreyra Flores", "Analista De Gestión Operativa / 12 Hrs", 75.9, 52.0, 0, 0, 0], ["Calixto Beltran Cajo", "Coordinador(a) De Provincia / Sn", 71.5, 68.0, 0, 1, 0], ["Raul Cristobal Chocce Echevarria", "Coordinador(a) De Cuenta / Sn2", 71.2, null, 0, 1, 0], ["Virginia Aranibar Salas", "Analista De Gestión Operativa / 12 Hrs", 67.8, null, 0, 1, 0]],
+  6:[["Erick Bryan Anaya Altamirano", "Analista De Soporte Tecnico", 85.7, 77.5, 0, 0, 1], ["Taylor David Diaz Marin", "Asistente De Retención Del Talento Humano", 85.0, 87.0, 0, 0, 0], ["Bryans Kenneth Martinez Quevedo", "Asistente De Sucamec", 85.0, null, 0, 0, 0], ["Cesar Martin Moran Ynfantes", "Coordinador(a) De Cuenta / Sn2", 84.5, 72.8, 1, 0, 0], ["Gerson Ivan Mori Piscoya", "Analista De Gestión Operativa / 12 Hrs", 84.2, 64.0, 0, 1, 0], ["Karina Victoria Campusmana Silva", "Analista De Sistema De Gestión Integrado Y Sostenibilidad", 83.8, 80.4, 0, 1, 0], ["Katherine Pierina Macalupu Cordova", "Analista De Atracción Del Talento Humano", 83.0, 81.0, 0, 1, 0], ["Joselin Del Rosario Baldarrago Benites", "Analista De Planeamiento Operativo / 08 Hrs", 83.0, 69.0, 0, 1, 0], ["Ana Cristina Ramirez Mendez", "Analista De Planeamiento Operativo Senior / 12 Hrs", 83.0, 78.4, 0, 1, 0], ["Esteban Paul Pichilingue Martinez", "Analista De Planeamiento Operativo Senior / 12 Hrs", 83.0, 84.6, 0, 1, 0], ["Maria Angelica Llasa Valverde", "Coordinador(a) De Desarrollo Y Cultura Organizacional", 82.6, 84.8, 0, 1, 0], ["Luis Elesban Licera Fernandez", "Analista De Planeamiento Operativo / 12 Hrs", 82.5, 48.6, 0, 0, 0], ["Justo Condori Blanco", "Supervisor(a) De Cuenta / N1", 81.9, null, 0, 0, 0], ["Jose Antonio Tello Jimenez", "Analista De Soporte Tecnico", 81.3, 75.0, 0, 0, 1], ["Albert Huaman Venegas", "Coordinador(a) De Cuenta / Sn2", 81.0, 87.0, 0, 1, 0], ["Alexandra Jahaira Sanchez Leyva", "Coordinador(a) De Cuenta / Sn2", 81.0, 70.3, 0, 1, 0], ["Doris Jeniffer Vilca Quispe", "Analista De Atracción Del Talento Humano", 81.0, 79.4, 0, 1, 0], ["Christian Mauricio Grandez Chavez", "Analista De Planeamiento Operativo / 12 Hrs", 81.0, null, 0, 1, 0], ["Marco Antonio Colonia Depaz", "Supervisor(a) De Provincia / N2", 80.6, 77.2, 0, 0, 0], ["Ana Cristina Portocarrero Jaico", "Asistente De Atracción Del Talento Humano", 80.6, null, 1, 0, 0], ["Freddy Oswaldo Loaiza Lozano", "Analista De Cga", 80.5, null, 0, 1, 0], ["Luis Alexander Camarena Vasquez", "Coordinador(a) De Seguridad Electronica / N1", 80.4, 82.2, 0, 0, 0], ["Adrian Anibal Cereceda Caceres", "Asistente De Sistema De Gestión Integrado", 79.6, null, 1, 0, 0], ["Stefanny Yanyna Vivanco Mallma", "Analista De Facturacion", 79.6, 66.2, 0, 1, 1], ["Sandra Carola Palomino Penaran", "Supervisor(a) De Cuenta / N1", 79.2, null, 0, 0, 0], ["Stefanny Geraldine Castro Roque", "Analista De Gestion De Personal", 79.2, 73.0, 0, 1, 0], ["Aguis Del Carmen Rivas Gonzalez", "Supervisor(a) De Cuenta / N1", 79.1, null, 0, 0, 0], ["Ninoska Arelis Yepez Yepez", "Coordinador(a) De Cuenta / Sn2", 78.6, null, 0, 0, 0], ["Axzael Natanael Mendoza Loyo", "Supervisor(a) De Provincia / No Resid En Prov", 78.5, null, 0, 0, 0], ["Mercedes Vilma Armas Chamorro", "Asistente De Retención Del Talento Humano", 78.2, 82.2, 0, 1, 0], ["Maria Fernanda Jimenez Perea", "Auxiliar De Atracción Del Talento Humano", 78.2, null, 1, 0, 0], ["Cesar Gilmar Guerrero Lescano", "Analista De Planeamiento Operativo / 12 Hrs", 78.2, 67.2, 0, 0, 0], ["Jhonny Vasquez Guerra", "Analista De Gestión Operativa / 08 Hrs", 78.2, 64.0, 0, 1, 0], ["Erica Roxana Gaona Garcia", "Analista De Planeamiento Operativo Senior / 12 Hrs", 78.0, 78.4, 0, 1, 0], ["Rossmery Ruth Luna Evaristo", "Asistente De Logistica", 78.0, 64.0, 0, 0, 0], ["Marcelo Andre Vargas Mendoza", "Asistente De Almacén", 78.0, null, 1, 0, 1], ["Jhon Brayan Rojas Quispe", "Analista De Planeamiento Operativo / 12 Hrs", 77.8, null, 1, 0, 0], ["Dannia Rivera Buitron", "Analista De Gestión Operativa / 12 Hrs", 77.5, 52.0, 0, 1, 0], ["Cristhian Daniel Costales Soto", "Asistente De Retención Del Talento Humano", 77.5, null, 0, 0, 0], ["Mark Saik Alvarez Gil", "Asistente De Retención Del Talento Humano", 77.0, 82.2, 0, 1, 0], ["Mariana Isabel Fernandez Ordinola", "Coordinador(a) De Control Financiero", 77.0, null, 0, 1, 0], ["Alex Calle", "Jefe De Operaciones", 76.8, null, 0, 0, 0], ["Daniel Omar Marticorena Ojeda", "Coordinador(a) De Cuenta / Sn2", 76.6, null, 0, 0, 0], ["Miguel Vladimir Gomez Guerrero", "Analista De Planeamiento Operativo / 12 Hrs", 76.4, 60.8, 0, 0, 0], ["Leoncio Mauro Espinoza Trujillo", "Supervisor(a) De Provincia / N2", 76.4, 70.6, 0, 0, 0], ["Pilar Alcazar Negreiros", "Asistente De Almacén", 76.3, null, 0, 0, 0], ["Gerson Alonso Gonzalez Nuñez", "Asistente De Desarrollo Y Cultura Organizacional", 76.3, 72.8, 0, 1, 0], ["Yris Renee Ordinola Cuadros", "Analista De Gestión Operativa / 12 Hrs", 76.2, null, 0, 0, 0], ["Alex Sender Torres", "Coordinador(a) De Cuenta / Sn2", 76.1, 73.0, 0, 0, 0], ["Wilson Vergara Puertas", "Coordinador(a) De Cuenta / Sn2", 76.0, 61.5, 0, 1, 0], ["Dario Ernesto Ocharan Rodriguez", "Jefe De Operaciones Retail", 76.0, 77.1, 0, 1, 0], ["Oswaldo Sergio Villanueva Flores", "Asistente De Almacén", 75.9, 64.0, 0, 1, 0], ["Roberto Carlos Crisostomo Diaz", "Key Account Manager", 75.8, 77.6, 0, 1, 0], ["Aurea Mariel Velasquez Amado", "Asistente De Atracción Del Talento Humano", 75.8, null, 0, 0, 0], ["Guillermo Yancce Zurita", "Asistente De Retención Del Talento Humano", 75.8, 82.2, 0, 1, 0], ["Dennis Johan Steve Chavez Jorge", "Analista De Planeamiento Operativo / 12 Hrs", 75.7, 53.0, 0, 1, 0], ["Wendy Esther Gomez Burga", "Asistente De Retención Del Talento Humano", 75.7, 74.8, 0, 1, 0], ["Nadia Mercedes Lino Lopez", "Jefe De Facturación Y Cobranza", 75.6, 69.7, 0, 1, 1], ["Maria Carolina Escobar Ortiz", "Auxiliar De Gestion De Personal", 75.6, null, 0, 0, 0], ["Tessi Valeria Rios Tuanama", "Abogado(a)", 75.5, null, 0, 0, 0], ["Cesar David Roman Lazarte", "Coordinador(a) De Cuenta / Sn2", 75.4, 79.8, 0, 0, 0], ["Jose Luis Briceno Ravines", "Coordinador(a) De Cuenta / Sn2", 75.3, null, 0, 1, 0], ["Jose Miguel Tinco Cuya", "Asistente De Gestion De Personal", 75.1, 73.5, 0, 1, 0], ["Yael Patricia Alexandra Herrera Herrera", "Auxiliar De Desarrollo Y Cultura Organizacional", 75.1, null, 0, 0, 0], ["Julio Alberto Soto Bautista", "Jefe Legal", 75.1, null, 0, 1, 0], ["Daniela Elizabeth Rivera Alvarez", "Coordinador(a) Jr. De Atración Del Talento Humano", 75.0, 67.4, 0, 1, 0], ["Jhair Antonio Tamariz Robles", "Analista De Gestión Operativa / 12 Hrs", 74.9, 60.2, 0, 0, 0], ["Leonardo Daniel Huapaya Espino", "Asistente De Retención Del Talento Humano", 74.9, null, 1, 0, 0], ["Camila Berenice Curay Beltran", "Auxiliar De Gestion De Personal", 74.8, null, 0, 0, 0], ["Piero Orlando Nevado Mendizabal", "Coordinador(a) De Cuenta / Sn2", 74.8, 36.0, 0, 1, 0], ["Milagritos Veronica Siapo Burgos", "Asistente De Retención Del Talento Humano", 74.7, 82.2, 0, 0, 0], ["Karem Carolina Santamaria Davila", "Supervisor(a) De Cuenta", 74.6, 62.8, 0, 0, 0], ["Victor Moises Juarez Alzamora", "Supervisor(a) De Cuenta", 74.6, null, 0, 1, 0], ["Lidia Elena Olivera Camones", "Analista De Facturacion", 74.6, 78.0, 0, 1, 0], ["Luis Alfredo Moran Herrera", "Supervisor(a) De Cuenta", 74.5, 62.1, 0, 1, 0], ["Gian Pierre Sandoval Huertas", "Coordinador(a) De Provincia / N2", 74.4, 74.6, 0, 1, 0], ["Frank Muchaypina Alvarado", "Asistente De Retención Del Talento Humano", 74.4, null, 0, 0, 0], ["Jose Armando Indriago Marin", "Analista De Planeamiento Operativo / 12 Hrs", 74.3, 77.2, 0, 0, 0], ["Liliana Patricia Lopez Fernandez", "Jefe De Operaciones Retail", 74.2, null, 0, 0, 0], ["Fernando Jesus Coz Ramos", "Coordinador(a) De Cuenta / Sn2", 74.1, 83.2, 0, 0, 0], ["Karen Lisset Galvez Pena", "Analista De Gestion De Personal", 74.0, 77.2, 0, 1, 0], ["Dayana Josefina Negron Negron", "Supervisor(a) De Cuenta", 73.9, 71.5, 0, 0, 0], ["Juan David Bocanegra Valverde", "Asistente De Atracción Del Talento Humano", 73.6, null, 0, 0, 0], ["Daniel Mauricio Quintana Ludeña", "Analista De Atracción Del Talento Humano", 73.6, 71.2, 0, 1, 0], ["Franklin Rolando Garcia Arias", "Analista De Cga", 73.5, null, 0, 0, 0], ["Luz Marlene Ataipuma Durand", "Supervisor(a) De Cuenta", 73.3, null, 0, 1, 0], ["Alan Robinson Flores Quinto", "Supervisor(a) De Gestión Operativa / 08 Hrs", 73.3, 58.0, 0, 1, 0], ["Jaime Andres Huamani Apaza", "Coordinador(a) De Cuenta / Sn2", 73.1, 37.8, 0, 1, 0], ["Lucero Melchorita Valentin Bernaola", "Abogado(a)", 73.1, null, 0, 0, 0], ["Susana Adela Montes Ayarza", "Subgerente De Logistica", 73.1, null, 0, 0, 0], ["Gabriel Cesar Lobo Vega", "Key Account Manager", 73.1, 71.5, 0, 0, 0], ["Saulo Salomon Quiquin Paulino", "Coordinador(a) De Cuenta / Sn2", 72.9, 59.5, 0, 0, 0], ["Arturo Francisco Garcia Gonzales", "Supervisor(a) De Cuenta / N1", 72.9, null, 0, 0, 0], ["Luis Gustavo Cancino Guardamino", "Analista De Logística", 72.7, 70.5, 0, 0, 0], ["Juan Jose Roman Boyanovich", "Gerente De Operaciones", 72.7, 78.7, 0, 1, 0], ["Anibal Javier Escobedo Monsalve", "Supervisor(a) De Cuenta / N1", 72.6, null, 0, 0, 0], ["Judith Olivera Escobar", "Coordinador(a) De Cuenta / Sn2", 72.4, 55.0, 0, 1, 0], ["Javier Armando Diaz Salvador", "Coordinador(a) De Gestión Operativa / Sn2", 72.4, 72.8, 0, 1, 0], ["Carmen Rosa Carbajal Robles", "Asistente De Facturación", 72.4, 48.6, 0, 1, 0], ["Percy Fernando Zapata Cordero", "Supervisor(a) De Cuenta", 72.2, null, 0, 0, 0], ["Fernando Abel Armas Trujillo", "Coordinador(a) De Cuenta / Sn2", 72.2, 53.2, 0, 1, 0], ["Roberto Leonidas Castillo Guerrero", "Key Account Manager", 71.9, null, 1, 0, 0], ["Christian Alexander Zapana Vasquez", "Coordinador(a) De Cuenta / Sn2", 71.9, 65.5, 0, 0, 0], ["Jaime Roberto Jacinto Montalvan", "Analista De Logística", 71.9, 64.8, 0, 1, 0], ["Maria Cristina Lenes Flores", "Coordinador(a) De Compensaciones", 71.8, 73.0, 0, 1, 0], ["Alejandro Luis Rodriguez Samanez", "Supervisor(a) De Cuenta", 71.8, null, 0, 0, 0], ["Alberto Urteaga Fuentes", "Key Account Manager", 71.7, 71.5, 0, 0, 0], ["Hugo Ivan Solano Torres", "Key Account Manager", 71.7, 77.6, 0, 1, 0], ["Dario Alejandro Cedeno Ascoy", "Key Account Manager", 71.7, 72.7, 0, 1, 0], ["Greisy Paola Sovero Huatuco", "Analista De Bienestar", 71.7, null, 1, 0, 0], ["Elizabeth Ruiz Dionisio", "Asistente De Retención Del Talento Humano", 71.7, 74.7, 0, 0, 0], ["Clarit Antonio Zavaleta Alejos", "Coordinador (a) De Operaciones", 71.5, null, 0, 1, 0], ["Daniel Paul Minaya Huamani", "Abogado(a)", 71.5, null, 0, 1, 0], ["Giannina Lucia Pestana Guglielmino", "Gerente De Gestion Humana", 71.5, null, 1, 0, 0], ["Yesenia Maricruz Linarez Del Aguila", "Asistente De Facturación", 71.5, 72.3, 0, 0, 0], ["Jose Antonio Mitsuo Francisco Higinio Anlas", "Analista De Gestión Operativa / 12 Hrs", 71.4, null, 0, 0, 0], ["Gilma Veronica Gongora Suarez", "Asistente De Desarrollo Y Cultura Organizacional", 71.3, 80.4, 0, 1, 0], ["Gerardo Garcia Perez", "Supervisor(a) De Cuenta", 71.3, 61.1, 0, 1, 0], ["Dania Weil Napadenschi", "Jefe De Marketing", 71.3, null, 0, 1, 0], ["Rosa Liliana Challco Chapilliquen", "Analista De Atracción Del Talento Humano", 71.2, null, 1, 0, 0], ["Pedro Pablo Armanza Condori", "Analista De Atracción Del Talento Humano", 71.0, null, 0, 0, 0], ["Jorge Bejar Melendez", "Coordinador(a) De Cuenta / Sn5", 71.0, 63.6, 0, 1, 0], ["Italo Yovanni Gonzales Quispe", "Analista De Cga", 70.8, null, 0, 0, 0], ["Irly Giovana Anton Sernaque", "Supervisor(a) De Provincia", 70.8, 64.0, 0, 0, 0], ["Romina Francheska Simbron Bernaola", "Asistente De Atracción Del Talento Humano", 70.8, 64.4, 0, 0, 0], ["Herman Antonio Valcarcel Dumet", "Coordinador(a) Operativo De Servicios Especiales", 70.7, null, 0, 1, 0], ["Juan Carlos Gonzalez Aira", "Jefe De Gestión Operativa", 70.7, 70.2, 0, 0, 0], ["Diego Alonso Parado Vega", "Asistente De Atracción Del Talento Humano", 70.7, null, 0, 0, 0], ["Juan Miguel Ortiz Uzuriaga", "Jefe De Operaciones Retail", 70.5, 71.5, 0, 1, 0], ["Karin Magaly Moron Huaman", "Coordinador(a) De Provincia / Sn", 70.3, 79.2, 0, 1, 0], ["Henry Mechato Chocca", "Asistente De Desarrollo Y Cultura Organizacional", 70.3, null, 0, 0, 0], ["Edinson Bladimir Vicente Lopez Salvador", "Asistente Legal", 70.3, null, 0, 1, 0], ["Wilson Raul Grande Yucra", "Supervisor(a) De Provincia", 70.1, 72.2, 0, 1, 0], ["Miriam Milagros Flores Castillejo", "Asistente De Facturación", 70.0, 72.3, 0, 1, 0], ["Victor Hugo Montoro Lopez", "Coordinador(a)  De Logistica", 69.5, 55.3, 0, 1, 0], ["Fanny Sandra Perez Lavado", "Analista De Facturacion", 69.5, 79.8, 0, 1, 0], ["Miguel Enrique Oviedo Galeano", "Coordinador(a) De Cuenta / Sn2", 69.3, 36.5, 0, 1, 0], ["Irene Nohelly Marquez Rengifo", "Coordinador(a) De Bienestar Social", 68.9, 69.4, 0, 1, 0], ["Abimael Oswaldo Quispe Saavedra", "Asistente De Retención Del Talento Humano", 68.5, 87.0, 0, 1, 0], ["Sandra Nataly Cerda Neyra", "Subgerente De Sistema De Gestión Integrado Y Sostenibilidad", 68.5, 63.8, 0, 1, 0], ["Lizet Del Pilar Tomanguilla Arias", "Subgerente De Finanzas", 68.4, 75.5, 0, 1, 0], ["Liseth Liliana Isidro Velasque", "Asistente De Atracción Del Talento Humano", 68.3, null, 1, 0, 0], ["William Manuel Silva Minaya", "Coordinador(a) De Cuenta / Sn2", 68.1, 50.8, 0, 1, 0], ["Sofia Alvarez Ortega", "Supervisor(a) De Provincia / N2", 68.0, null, 0, 0, 0], ["Daniel Alejandro Castillo Gonzalez", "Jefe De Operaciones Retail", 67.9, 76.3, 0, 0, 0], ["Diego Armando Dominguez Fernandini", "Coordinador(a) De Tesorería", 67.9, 64.0, 0, 1, 0], ["Dina Nereyda Gomez Yalico", "Asistente De Bienestar", 67.8, null, 0, 0, 0], ["Miguel Antonio Valle Hernandez", "Supervisor(a) De Cuenta", 67.5, null, 0, 1, 0], ["Noelia Katherine Taipicuri Quintana", "Jefe De Atraccion Del Talento Humano", 67.5, null, 0, 1, 0], ["Mariel Alessandra Mendoza Ubilluz", "Auxiliar Legal", 67.5, null, 0, 0, 0], ["Jesus Andres Leandro Jaco", "Asistente De Logistica", 67.5, null, 0, 0, 0], ["Mariela Adriana Larico Rodriguez De Garratt", "Asistente Administrativo / Sn2", 67.5, 71.0, 0, 1, 0], ["Sayra Janeth Manrique Suclupe", "Asistente Administrativo / Sn2", 67.5, 64.0, 0, 0, 0], ["Fiorella Amoretti Villanueva", "Analista De Gestion De Personal", 67.0, 64.0, 0, 1, 0], ["Gisella Del Socorro Llacsahuanga Velasquez", "Asistente Administrativo / Sn2", 67.0, 65.6, 0, 1, 0], ["Abner Pereda Olivos", "Supervisor(a) De Cuenta / N1", 66.5, null, 0, 0, 0], ["Luis Arturo Berrio Villafuerte", "Analista De Gestión Operativa / 08 Hrs", 66.4, 58.0, 0, 1, 0], ["Camila Rubi Cortez Alcantara", "Auxiliar De Gestion De Personal", 66.4, null, 1, 0, 0], ["Piero Jesus Navarro Quintana", "Supervisor(a) De Provincia / N1", 66.4, 64.0, 0, 0, 0], ["Ronald Alexander Tejada Tejada", "Supervisor(a) De Provincia / N1", 66.4, null, 1, 0, 0], ["Kevin Anival Marcelo Rojas", "Auxiliar De Gestion De Personal", 66.4, null, 1, 0, 0], ["Vanessa Antuaned Tapullima Salviati", "Analista De Desarrollo Y Cultura Organizacional", 66.2, null, 0, 0, 0], ["Javier Carlos Manzano Laura", "Jefe De Operaciones Retail", 66.1, 73.9, 0, 1, 0], ["Jean Pierre Tovar Bracamonte", "Asistente De Soporte Técnico", 66.1, 76.0, 0, 0, 0], ["Josselyn Milagros Lastarria Palomino", "Auxiliar De Atracción Del Talento Humano", 65.8, null, 0, 0, 0], ["Jherico Bryan Mancisidor Troncos", "Asistente De Soporte Técnico", 65.8, null, 0, 0, 0], ["Samir Ivan Quispe Arcos", "Auxiliar De Gestion De Personal", 65.8, null, 1, 0, 0], ["Beatriz Fortunata Gastelu Grandez", "Analista De Gestión Operativa / 08 Hrs", 65.6, null, 0, 1, 0], ["Jeffry Antony Rivas Rivas", "Auxiliar De Desarrollo Y Cultura Organizacional", 65.5, null, 0, 0, 0], ["Gerald Jeffri Lescano Palacios", "Supervisor(a) De Provincia / No Resid En Prov", 65.5, null, 0, 0, 0], ["Alberto Jose Pinango X", "Analista De Gestión Operativa / 08 Hrs", 65.5, null, 0, 0, 0], ["Maria Isarela Gonzales Chuquipiondo", "Coordinador(a) De Gestion De Personal", 65.4, 60.6, 0, 1, 0], ["Michael Richard Cosme Casas", "Coordinador(a) De Cuenta / Sn2", 65.2, 64.0, 0, 1, 0], ["Sara Estefania Ore Matias", "Asistente Comercial", 65.2, null, 0, 0, 0], ["Aldair Olivera Escobar", "Supervisor(a) De Cuenta / N1", 65.1, null, 0, 1, 0], ["Heidy Marily Sandoval Sernaque", "Supervisor(a) De Provincia", 65.1, 62.8, 0, 1, 0], ["Warren Yeltsyn Gilvonio Llashag", "Analista De Cga", 65.1, 49.2, 0, 1, 0], ["Mariela Elizabeth Vasquez Uriarte", "Asistente De Retención Del Talento Humano", 65.0, 71.5, 0, 0, 0], ["Martha Deysi Castillo Rodriguez", "Asistente De Retención Del Talento Humano", 65.0, 82.2, 0, 1, 0], ["Cristhian Alonso Neyra Espinoza", "Asistente De Retención Del Talento Humano", 65.0, 82.2, 0, 0, 0], ["Emily Mireya Ruiz Altamirano", "Asistente De Contabilidad", 65.0, null, 0, 0, 0], ["Miguel Angel Rivera Diaz", "Supervisor(a) De Provincia", 65.0, 63.2, 0, 0, 0], ["Vivian Alor Cabudivo", "Jefe De Gestion De Personal Y Compensaciones", 64.9, 64.0, 0, 1, 0], ["Olga Lucero Bernabe Gavino", "Supervisor(a) De Provincia / N1", 64.9, 57.2, 0, 1, 0], ["Maryrosa Vicente Salazar", "Asistente De Contabilidad", 64.9, null, 0, 0, 0], ["Augusto Junior Elias Barrenechea", "Supervisor(a) De Provincia", 64.9, 68.6, 0, 1, 0], ["Samir Alcides Cabrera Estrella", "Supervisor(a) De Cuenta", 64.7, 62.8, 0, 1, 0], ["Geraldine Rocio Yerba Pacompia", "Asistente De Operaciones", 64.7, null, 0, 0, 0], ["Gonzalo Quispe Saenz", "Coordinador(a) De Control De Gestión", 64.7, 87.0, 0, 0, 0], ["Nery Viviana Rojas Porras", "Supervisor(a) De Provincia", 64.6, 55.4, 0, 0, 0], ["Miriam Mercedes Galindo Ludeña", "Analista Comercial", 64.6, 64.8, 0, 1, 0], ["Luis Qqueccano Mirano", "Jefe De Operaciones De Vigilancia", 64.5, null, 0, 1, 0], ["Yoon Reber Macuri Chuquichaico", "Coordinador(a) De Cuenta / Sn2", 64.3, 53.8, 0, 1, 0], ["Carla Isabel Espinoza Sarmiento", "Supervisor(a) De Provincia / N1", 64.0, null, 0, 0, 0], ["Yaneth Alejandrina Valencia Alvarez", "Jefe De Operaciones Region Sur", 63.9, 79.6, 0, 1, 0], ["Jose Alejandro Hurtado Silva", "Supervisor(a) De Provincia / No Resid En Prov", 63.7, null, 1, 0, 0], ["Marycarmen Perez Bustamante", "Jefe De Operaciones Region Norte", 63.6, 80.2, 0, 1, 0], ["Antonio Salinas Contreras", "Coordinador(a) De Cuenta / Sn2", 63.5, 83.5, 0, 1, 0], ["Elvia Mercedes Arredondo Catano", "Coordinador(a) De Cuenta / Sn2", 63.4, null, 0, 1, 0], ["Rudy Ivan Yantas Amaro", "Asistente De Retención Del Talento Humano", 63.1, 74.7, 0, 1, 0], ["Erick Robinson Molina Pariona", "Asistente De Retención Del Talento Humano", 62.9, null, 0, 1, 0], ["Maria Del Rosario Rios Mendoza", "Asistente De Retención Del Talento Humano", 62.6, 91.5, 0, 1, 0], ["Armando Felix Gomero", "Jefe De Gestión Operativa", 62.3, null, 0, 1, 0], ["Estefany Yesenia Vega Rojas", "Asistente De Facturación", 62.3, null, 0, 0, 0], ["Kenny Ronald Fernandez Vediz", "Coordinador(a) De Provincia / Sn", 61.3, null, 0, 0, 0], ["Irene Recuay Paz", "Analista De Gestion De Personal", 61.3, 57.0, 0, 1, 0], ["Brigete Zorrilla Cusihuaman", "Auxiliar De Archivo", 61.2, null, 0, 0, 0], ["Dyanna Janett Yanqui Quijandria", "Analista De Compensaciones", 60.8, null, 0, 0, 0], ["Renzo Hernan Solano Onetti", "Asistente De Comunicación Interna", 60.8, 84.6, 0, 1, 0], ["Luis Anthony Povis Lobo", "Supervisor(a) De Provincia", 60.6, null, 0, 0, 0], ["Lucy Aurora Bellido Castro", "Jefe De Contabilidad", 60.2, 74.2, 0, 1, 0], ["Marlene Loaiza Villafuerte", "Asistente De Retención Del Talento Humano", 59.5, null, 0, 1, 0], ["Abel Rampas Rampas", "Supervisor(a) De Provincia / N1", 59.3, null, 1, 0, 0], ["Carlos Alexis Lujan Melendez", "Coordinador(a) De Provincia / Sn", 59.1, null, 1, 0, 0], ["Diego Julian Torres Reyna", "Supervisor(a) De Provincia / Resid En Prov", 58.9, null, 0, 0, 0], ["Christian Gonzalo Garcia Chicaisa", "Jefe De Operaciones Region Norte", 58.9, 75.9, 0, 1, 0], ["Jimmy Joel Espinoza Espinoza", "Supervisor(a) De Provincia / No Resid En Prov", 58.9, null, 0, 0, 0], ["Paola Mercedes Pena Mimbela", "Analista De Sucamec", 58.9, 42.4, 0, 1, 0], ["Edith Elena Bellido Olivera", "Asistente De Contabilidad", 58.5, null, 0, 0, 0], ["Juan Alberto Vilchez Huarcaya", "Analista De Cgo", 58.4, null, 0, 1, 0], ["Ana Rosa Villegas Anticona", "Analista De Contabilidad", 58.1, 62.4, 0, 1, 0], ["Jefferson Stuard Guidiche Canepa", "Coordinador(a) De Cuenta / Sn3", 58.1, 67.2, 0, 1, 0], ["Franklin Wilfredy Diaz Fernandez", "Asistente De Retención Del Talento Humano", 57.9, null, 0, 0, 0], ["Anthony Mauro Alarcon Rivas", "Coordinador(a) De Provincia / Sn", 57.6, 74.6, 0, 0, 0], ["Gonzalo Martin Delgado Vizcardo", "Jefe De Operaciones Región Centro", 57.4, null, 0, 0, 0], ["Rufina Bertila Robles Mendoza", "Asistente De Desarrollo Y Cultura Organizacional", 56.4, 87.0, 0, 1, 0]],
+  3:[["Britney Maryoly Onofre Terres", "Auxiliar De Gestion De Personal", 54.7, null, 1, 0, 0], ["Cristian Glorioso Montes Pajuelo", "Jefe De Grupo / Rpy", 54.2, 63.6, 0, 0, 0], ["Virgilia Isabel Hernandez Gamero", "Analista De Planeamiento Operativo / 12 Hrs", 54.2, null, 0, 1, 0], ["Nancy Pumaccajia Gutierrez", "Asistente Administrativo / Sn2", 53.0, 64.0, 0, 1, 0], ["Ingrid Luz Puma Seibt", "Coordinador(a) Senior De Atracción Del Talento Humano", 52.5, 56.4, 0, 1, 0], ["Sofia Teresa Llontop Espinoza", "Analista De Contabilidad", 52.1, 61.8, 0, 1, 0], ["Angelica Esperanza Ruesta Sanchez", "Coordinador(a) De Provincia / Sn", 51.2, 75.9, 0, 1, 0], ["Isabel Alondra Aguado Hernandez", "Asistente Administrativo / Sn2", 50.8, 57.9, 0, 0, 0], ["Alejandrina Elizabeth Sanchez Nieto", "Analista De Desarrollo Y Cultura Organizacional", 50.7, null, 0, 1, 0], ["Jorge Luis Bulnes Burgos", "Supervisor(a) De Provincia / N1", 50.6, null, 0, 1, 0], ["Edward Omar Calle Cotos", "Coordinador(a) De Provincia / N3", 50.6, 48.6, 0, 1, 0], ["Hans Jonathan Peralta Suclupe", "Supervisor(a) De Provincia", 50.2, null, 1, 0, 0], ["Sandi Paola Diaz Avila", "Jefe De Operaciones Region Sur", 49.6, null, 1, 0, 0], ["Jorge Andree Fabian Rojas Fernandez", "Analista De Planeamiento Operativo / 12 Hrs", 47.5, null, 1, 0, 0], ["Jackeline Camayo Montero", "Asistente Administrativo / Sn2", 47.1, 47.3, 0, 0, 0]],
+  1:[["Harold Bustamante Lozano", "Analista De Tesoreria", 38.7, null, 0, 0, 0]],
+};
+
+function renderNineBoxFull(){
+  const counts = {9:17,8:25,7:23,6:226,3:15,1:1};
+  const QORD=[[5,8,9],[2,6,7],[1,3,4]];
+  let ngHtml = '<div class="ng">';
+  QORD.forEach(row=>row.forEach(q=>{
+    const n = counts[q]||0;
+    ngHtml += `<div class="nc" style="background:${QCOLS[q]}" onclick="showQFull(${q})"><div class="nn">${n}</div><div class="nq">Q${q}</div></div>`;
+  }));
+  ngHtml += '</div>';
+  document.getElementById('p2').innerHTML = `
+    <div class="card" style="background:#0a1a18;border:1px solid #2bd5c4"><div style="font-size:14px;font-weight:600;color:#2bd5c4;margin-bottom:5px">① Nine Box — Toda la compañía (316)</div>
+      <div style="font-size:13px;color:#c5c5c5;line-height:1.6">Posiciona a cada colaborador según <strong style="color:#fff">objetivos</strong> (horizontal) y <strong style="color:#fff">competencias</strong> (vertical).</div>
+    </div>
+    <div class="st" style="margin-top:0"><span class="snum">2</span>Matriz interactiva</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <div style="flex-shrink:0">${ngHtml}
+        <div style="margin-top:10px;font-size:10.5px;color:#c5c5c5">♾ Indeterminado · <span style="color:#6dd56d">↑ Ascenso</span></div>
+      </div>
+      <div class="qd" id="qdBox"><div style="font-size:14px;color:#c5c5c5">Selecciona un cuadrante para ver el detalle</div></div>
+    </div>
+  `;
+}
+function showQFull(q){
+  let ppl = (FULL_Q[q]||[]).slice();
+  ppl.sort((a,b)=>b[2]-a[2]);
+  renderQTable(ppl, q, 'qdBox');
+}
+
+function renderQTable(ppl, q, boxId){
+  const col = QCOLS[q];
+  const box = document.getElementById(boxId);
+  if(!ppl || ppl.length===0){ box.innerHTML = `<div style="font-size:14px;color:#c5c5c5">Sin colaboradores en este cuadrante.</div>`; return; }
+  box.innerHTML = `<div style="font-size:15px;font-weight:500;color:${col};margin-bottom:3px">Cuadrante ${q} — ${ppl.length} colaboradores</div>
+    <div style="font-size:12.5px;color:#c5c5c5;margin-bottom:10px">${QDESC[q]||''}</div>
+    <table class="tbl"><thead><tr><th>#</th><th>Nombre</th><th>Cargo</th><th>% 2025</th><th>% 2026</th><th>Status</th></tr></thead>
+    <tbody>${ppl.map((p,i)=>{
+      const p25 = (p[3]===null||p[3]===undefined) ? '<span style="color:#666">-</span>' : `${p[3]}%`;
+      let arrow = '';
+      if(p[3]!==null && p[3]!==undefined){
+        if(p[2]>p[3]) arrow = ' <span style="color:#6dd56d">▲</span>';
+        else if(p[2]<p[3]) arrow = ' <span style="color:#f07070">▼</span>';
+      }
+      const ascTag = p[6] ? ' <span class="bdg bt-asc" style="font-size:9px">↑</span>' : '';
+      return `<tr><td style="color:#666">${i+1}</td><td>${p[0]}${ascTag}</td><td style="font-size:11px;color:#c5c5c5">${p[1]}</td><td style="color:#bebebe">${p25}</td><td style="font-weight:500;color:${col}">${p[2]}%${arrow}</td><td><span class="bdg ${p[4]?'bt-ces':'bt-act'}" style="font-size:10px">${p[4]?'Cesado':'Activo'}</span></td></tr>`;
+    }).join('')}</tbody></table>`;
+}
+
+// ===== HOJA 3: CESADOS =====
+function renderCesados(){
+  const CES=[["Mario Kelmer Andi Chujutalli","Operaciones",87.6,"RENUNCIA",1],["Cruhis Anthony Torres Gonzales","Control Gestión",84.7,"RENUNCIA",0],["Cesar Martin Moran Ynfantes","Operaciones",84.5,"RENUNCIA",0],["Gaston Eduardo Jauregui Ramos","SGI",83.9,"RENUNCIA",0],["Gustavo Francisco Cuadros Felix","Control Gestión",83.2,"RENUNCIA",0],["Ana Cristina Portocarrero Jaico","Atracción T.H.",80.6,"RENUNCIA",0],["Adrian Anibal Cereceda Caceres","SGI",79.6,"TÉRMINO",0],["Maria Fernanda Jimenez Perea","Atracción T.H.",78.2,"TÉRMINO",0],["Marcelo Andre Vargas Mendoza","Logística",78.0,"RENUNCIA",0],["Jhon Brayan Rojas Quispe","Operaciones",77.8,"RENUNCIA",0],["Leonardo Daniel Huapaya Espino","Desarrollo",74.9,"RENUNCIA",0],["Roberto Leonidas Castillo Guerrero","Operaciones",71.9,"RENUNCIA",0],["Greisy Paola Sovero Huatuco","Bienestar Social",71.7,"RENUNCIA",0],["Giannina Lucia Pestana Guglielmino","Gestión Humana",71.5,"DESPIDO",0],["Jose Antonio Higinio Anlas","Operaciones",71.4,"TÉRMINO",0],["Rosa Liliana Challco Chapilliquen","Atracción T.H.",71.2,"RENUNCIA",0],["Liseth Liliana Isidro Velasque","Atracción T.H.",68.3,"MUTUO",0],["Ronald Alexander Tejada Tejada","Operaciones",66.4,"RENUNCIA",0],["Camila Rubi Cortez Alcantara","GP y Comp.",66.4,"RENUNCIA",0],["Kevin Anival Marcelo Rojas","GP y Comp.",66.4,"TÉRMINO",0],["Samir Ivan Quispe Arcos","GP y Comp.",65.8,"RENUNCIA",0],["Jose Alejandro Hurtado Silva","Operaciones",63.7,"TÉRMINO",0],["Abel Rampas Rampas","Operaciones",59.3,"RENUNCIA",0],["Carlos Alexis Lujan Melendez","Operaciones",59.1,"TÉRMINO",0],["Britney Maryoly Onofre Terres","GP y Comp.",54.7,"TÉRMINO",0],["Hans Jonathan Peralta Suclupe","Operaciones",50.2,"TÉRMINO",0],["Sandi Paola Diaz Avila","Operaciones",49.6,"RENUNCIA",0],["Jorge Andree Fabian Rojas Fernandez","Operaciones",47.5,"TÉRMINO",0],["Daniela Quintanilla Rodriguez","Gerencia General",0,"MUTUO",0]];
+  let rowsHtml = '';
+  CES.forEach((c,i)=>{
+    const pv = c[2]===0?'S/R':c[2]+'%';
+    const cat = c[2]===0?{l:'Sin resultado',c:'cat-req'}:getCat(c[2]);
+    const mCls = c[3]==='RENUNCIA'?'bt-ces':c[3]==='TÉRMINO'?'cat-req':c[3]==='DESPIDO'?'bt-ces':'cat-req';
+    rowsHtml += `<tr style="${c[4]?'background:#200a0a':''}"><td style="color:#666">${i+1}</td><td style="color:${c[4]?'#f07070':'#e7e7e7'}">${c[0]}${c[4]?' ⭐':''}</td><td style="color:#c5c5c5">${c[1]}</td><td style="font-weight:500">${pv}</td><td><span class="bdg ${cat.c}" style="font-size:11px">${cat.l}</span></td><td><span class="bdg ${mCls}" style="font-size:11px">${c[3]}</span></td></tr>`;
+  });
+  document.getElementById('p3').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:14px">
+      <div class="kpi"><div class="klbl">Total cesados</div><div class="kval kv-r">29</div></div>
+      <div class="kpi"><div class="klbl">Top Talent cesado</div><div class="kval kv-r">1</div></div>
+      <div class="kpi"><div class="klbl">Renuncia</div><div class="kval" style="color:#f07070">58.6%</div></div>
+      <div class="kpi"><div class="klbl">Término</div><div class="kval kv-a">31.0%</div></div>
+    </div>
+    <div class="g2">
+      <div><div class="st" style="margin-top:0"><span class="snum">1</span>Motivos</div>
+        <div class="card">
+          <div class="br"><span class="bl" style="width:160px">Renuncia</span><div class="bt"><div class="bf" style="width:59%;background:#f07070"><span class="bv" style="color:#1a0a0a">17</span></div></div></div>
+          <div class="br"><span class="bl" style="width:160px">Término</span><div class="bt"><div class="bf" style="width:31%;background:#f5c06a"><span class="bv" style="color:#3a2c10">9</span></div></div></div>
+          <div class="br"><span class="bl" style="width:160px">Mutuo</span><div class="bt"><div class="bf" style="width:7%;background:#4a8f87"><span class="bv" style="color:#c9f2ed">2</span></div></div></div>
+        </div>
+        <div style="background:#1a0808;border-left:3px solid #f07070;border-radius:0 7px 7px 0;padding:10px 14px;font-size:13px;color:#f07070;line-height:1.5"><strong>Alerta:</strong> 7 cesados con resultado ≥80%.</div>
+      </div>
+      <div><div class="st" style="margin-top:0"><span class="snum">2</span>Listado completo</div>
+        <div class="card" style="padding:6px 8px;max-height:520px;overflow-y:auto">
+          <table class="tbl"><thead><tr><th>#</th><th>Nombre</th><th>Área</th><th>%</th><th>Cat</th><th>Motivo</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== HOJA 4: PLAN 45 DÍAS =====
+function renderPlan45(){
+  const PROFS=[
+    {col:"#f07070",bg:"#200a0a",label:"Brecha en Competencias",n:8,ppl:["Cristian Glorioso Montes Pajuelo","Virgilia Isabel Hernandez Gamero","Sofia Teresa Llontop Espinoza","Angelica Esperanza Ruesta Sanchez","Isabel Alondra Aguado Hernandez","Jorge Luis Bulnes Burgos","Edward Omar Calle Cotos","Jackeline Camayo Montero"],cargos:["Jefe de Grupo/RPY","Analista Planeamiento","Analista Contabilidad","Coordinador Provincia","Asistente Adm. Sn2","Supervisor Provincia N1","Coordinador Provincia N3","Asistente Adm. Sn2"]},
+    {col:"#f5c06a",bg:"#201808",label:"Brecha Mixta",n:6,ppl:["Nancy Pumaccajia Gutierrez","Ingrid Luz Puma Seibt","Alejandrina Elizabeth Sanchez Nieto","Sandi Paola Diaz Avila","Jorge Andree Fabian Rojas Fernandez","Britney Maryoly Onofre Terres"],cargos:["Asistente Adm. Sn2","Coord. Senior Atracción T.H.","Analista Desarrollo","Jefe Op. Región Sur","Analista Planeamiento","Auxiliar Gestión Personal"]},
+    {col:"#2bd5c4",bg:"#082018",label:"Brecha en Objetivos",n:1,ppl:["Hans Jonathan Peralta Suclupe"],cargos:["Supervisor de Provincia"]}
+  ];
+  let profHtml = '';
+  PROFS.forEach((pr,idx)=>{
+    const id = `pr${idx}`;
+    profHtml += `<div class="card" style="cursor:pointer" onclick="document.getElementById('${id}').classList.toggle('open')">
+      <div style="display:flex;align-items:center;gap:9px">
+        <div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:${pr.bg};border:1.5px solid ${pr.col};color:${pr.col}">${pr.n}</div>
+        <div style="font-size:14px;font-weight:500;color:#fff;flex:1">${pr.label}</div>
+        <div style="font-size:13px;color:${pr.col}">${pr.n} ▸</div>
+      </div>
+      <div id="${id}" style="display:none;margin-top:9px;border-top:1px solid #3a3a3a;padding-top:9px">
+        <table class="tbl"><tbody>${pr.ppl.map((p,i)=>`<tr><td style="color:#666">${i+1}</td><td>${p}</td><td style="font-size:12px;color:#c5c5c5">${pr.cargos[i]}</td></tr>`).join('')}</tbody></table>
+      </div>
+    </div>`;
+  });
+  const STEPS=[
+    {n:"1",col:"#2bd5c4",bg:"#082018",t:"Reunión con líderes",pl:"Sem 1"},
+    {n:"2",col:"#f5c06a",bg:"#201808",t:"Firma de compromisos",pl:"Días 1-7"},
+    {n:"3",col:"#4a8f87",bg:"#081818",t:"Seguimiento 15-30-45",pl:"Días 15-45"},
+    {n:"4",col:"#f5c06a",bg:"#201808",t:"Validación del líder",pl:"Días 42-44"},
+    {n:"5",col:"#bebebe",bg:"#1a1a1a",t:"Decisión ejecutiva",pl:"Día 45"}
+  ];
+  let stepsHtml = '';
+  STEPS.forEach(s=>{
+    stepsHtml += `<div style="display:flex;gap:9px;margin-bottom:11px"><div style="width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:${s.bg};border:2px solid ${s.col};color:${s.col}">${s.n}</div><div style="flex:1;background:#2b2b2b;border-radius:8px;padding:11px 14px"><div style="display:flex;gap:8px"><div style="font-size:14px;font-weight:500;color:#fff;flex:1">${s.t}</div><span style="font-size:11.5px;padding:3px 9px;border-radius:20px;background:${s.bg};color:${s.col}">${s.pl}</span></div></div></div>`;
+  });
+  document.getElementById('p4').innerHTML = `
+    <div style="background:#081a18;border-left:3px solid #2bd5c4;border-radius:0 7px 7px 0;padding:10px 14px;margin-bottom:11px;font-size:14px;color:#2bd5c4;line-height:1.5">Feedbackton realizado con todo el Q3.</div>
+    <div class="g2">
+      <div><div class="st" style="margin-top:0"><span class="snum">1</span>Brecha Q3</div>
+        <div class="card">
+          <div class="br"><span class="bl" style="width:190px">Planificación</span><div class="bt"><div class="bf" style="width:67%;background:#f07070"><span class="bv" style="color:#1a0a0a">67%</span></div></div></div>
+          <div class="br"><span class="bl" style="width:190px">Conflictos</span><div class="bt"><div class="bf" style="width:53%;background:#f07070"><span class="bv" style="color:#1a0a0a">53%</span></div></div></div>
+          <div class="br"><span class="bl" style="width:190px">Gestión Personas</span><div class="bt"><div class="bf" style="width:53%;background:#f5c06a"><span class="bv" style="color:#3a2c10">53%</span></div></div></div>
+          <div class="br"><span class="bl" style="width:190px">Supervisión</span><div class="bt"><div class="bf" style="width:40%;background:#f5c06a"><span class="bv" style="color:#3a2c10">40%</span></div></div></div>
+        </div>
+        <div class="st"><span class="snum">2</span>Perfiles</div>
+        ${profHtml}
+        <div class="st"><span class="snum">3</span>5 pasos</div>
+        ${stepsHtml}
+      </div>
+      <div><div class="st" style="margin-top:0"><span class="snum">4</span>Ficha 3 dimensiones</div>
+        <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:#082018">👤</div><div style="font-size:14.5px;font-weight:600;color:#fff">Colaborador</div></div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0;border-bottom:1px solid #3a3a3a">▸ Participar en capacitaciones</div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0;border-bottom:1px solid #3a3a3a">▸ Presentar certificados</div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0">▸ Cumplir tareas y reportar</div></div>
+        <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:#1a0e05">🧑‍💼</div><div style="font-size:14.5px;font-weight:600;color:#fff">Líder</div></div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0;border-bottom:1px solid #3a3a3a">▸ Check-in semanal</div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0;border-bottom:1px solid #3a3a3a">▸ Definir 2 objetivos</div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0">▸ Retroalimentación</div></div>
+        <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:#0a1a3a">🏢</div><div style="font-size:14.5px;font-weight:600;color:#fff">Empresa</div></div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0;border-bottom:1px solid #3a3a3a">▸ Talleres de competencias</div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0;border-bottom:1px solid #3a3a3a">▸ Seguimiento quincenal</div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0">▸ Informe final</div></div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== HOJA 5: VOZ DEL TOP TALENT =====
+function renderVozTalento(){
+  const SENTS=[
+    {lbl:"Disfruto mis funciones",pct:100,col:"#6dd56d"},
+    {lbl:"Reto positivo",pct:100,col:"#6dd56d"},
+    {lbl:"Aporto a objetivos ISEG",pct:100,col:"#6dd56d"},
+    {lbl:"Motivado en mi puesto",pct:92,col:"#2bd5c4"},
+    {lbl:"Me visualizo 3 años",pct:92,col:"#2bd5c4"},
+    {lbl:"Veo oportunidades",pct:92,col:"#f5c06a"},
+    {lbl:"Seguiría en ISEG",pct:92,col:"#2bd5c4"}
+  ];
+  let sentHtml = '';
+  SENTS.forEach(s=>{
+    sentHtml += `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><span style="font-size:13.5px;color:#e7e7e7">${s.lbl}</span><span style="font-size:15px;font-weight:500;color:${s.col}">${s.pct}%</span></div><div style="background:#454545;border-radius:4px;height:11px"><div style="width:${s.pct}%;height:100%;background:${s.col};border-radius:4px"></div></div></div>`;
+  });
+  document.getElementById('p5').innerHTML = `
+    <div style="background:#2b2b2b;border-radius:10px;padding:15px 18px;margin-bottom:14px;display:flex;align-items:center;gap:14px">
+      <div style="font-size:38px">🌟</div>
+      <div><div style="font-size:17px;font-weight:600;color:#fff">Voz del Top Talent — 13 entrevistados</div></div>
+    </div>
+    <div class="st" style="margin-top:0"><span class="snum">1</span>¿Cómo se sienten?</div>
+    <div class="card">${sentHtml}</div>
+    <div class="st"><span class="snum">2</span>Qué necesitan aprender</div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:7px">
+        <span class="bdg" style="background:#1a1020;color:#d090e0;font-size:15px;padding:6px 13px">Power BI 7/13</span>
+        <span class="bdg" style="background:#1a1020;color:#c080d0;font-size:13px;padding:6px 13px">Gestión de personas 6/13</span>
+        <span class="bdg" style="background:#0a1a30;color:#6090e0;font-size:13px;padding:6px 13px">Liderazgo 6/13</span>
+        <span class="bdg" style="background:#0a1a30;color:#7090d0;font-size:13px;padding:6px 13px">Excel 5/13</span>
+      </div>
+    </div>
+    <div class="st"><span class="snum">3</span>Reconocimiento — 3 dimensiones</div>
+    <div class="g2">
+      <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:#3a2c05">🏆</div><div style="font-size:14.5px;font-weight:600;color:#fff">Reconocimiento</div></div>
+        <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0;border-bottom:1px solid #3a3a3a">▸ Certificado semestral + pin</div>
+        <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0">▸ Mención en comunicación interna</div></div>
+      <div>
+        <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:#082018">📈</div><div style="font-size:14.5px;font-weight:600;color:#fff">Desarrollo</div></div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0;border-bottom:1px solid #3a3a3a">▸ Capacitaciones prioritarias</div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0">▸ Mentoría a otros</div></div>
+        <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:#0a1a3a">💰</div><div style="font-size:14.5px;font-weight:600;color:#fff">Retención</div></div>
+          <div style="font-size:13.5px;color:#c5c5c5;padding:5px 0">▸ Incremento o gift card</div></div>
+      </div>
+    </div>
+  `;
+}
+
+function sp(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  const map = {p1:0,p2:1,p3:2,p4:3,p5:4};
+  const idx = map[id]||0;
+  const tabs = document.querySelectorAll('.tab');
+  if(tabs[idx]) tabs[idx].classList.add('on');
+}
+
+// ===== PERIODO 2026-2 (datos: [nombre, cargo, área, resultado, objetivos, competencias, cuadrante, categoría]) =====
+const BELL_1 = BELL_CATS.slice();
+const D2 = [["Vilma Mercedes Falconi Nieto","Analista De Business Intelligence","Control De Gestión",100.0,100.0,100.0,9,"exc",null,"Alvaro Brante",0],["Juan Rojer Roque Rojas","Administrador De Sistemas","Control De Gestión",100.0,100.0,100.0,9,"exc",null,"Alvaro Brante",0],["Ligia Elena Lara Hernandez","Analista De Gestión Operativa / 12 Hrs","Operaciones",99.7,100.0,99.5,9,"exc",94.3,"Alan Robinson Flores Quinto",1],["Luis Antonio Osco Bazalar","Analista De Gestión Operativa / 12 Hrs","Operaciones",99.4,100.0,99.0,9,"exc",90.7,"Alan Robinson Flores Quinto",1],["Mariana Isabel Fernandez Ordinola","Jefe De Control Financiero","Control De Gestión",98.1,96.7,99.0,9,"exc",77.0,"Alvaro Brante",0],["Carlos Arturo Nolasco Sullca","Analista De Planeamiento Operativo / 12 Hrs","Operaciones",97.6,94.0,100.0,9,"exc",79.7,"Alan Robinson Flores Quinto",0],["Julio Alberto Soto Bautista","Jefe Legal","Plus Administrativa",97.5,100.0,95.9,9,"exc",75.1,"Renzo Fernando Moron Rubio",0],["Sandro Sebastian Begazo Carrion","Analista De Seguridad Electrónica","Seguridad Electrónica",96.0,90.0,100.0,9,"exc",87.7,"Luis Alexander Camarena Vasquez",1],["Gilma Veronica Gongora Suarez","Supervisor(a) De Provincia / Resid En Prov","Operaciones",96.0,90.0,100.0,9,"exc",71.3,"Javier Carlos Manzano Laura",0],["Shusua Sofia Izquierdo Carrasco","Coordinador(a) Senior De Seguridad Electrónica / N1","Seguridad Electrónica",95.5,100.0,92.5,9,"exc",91.4,"Yasser Fernando Jara De La Puente",1],["Jhonatan Dennis Linares Linares","Jefe De Business Intelligence","Control De Gestión",94.9,93.3,95.9,9,"sup",87.0,"Alvaro Brante",0],["Gabriel Fernando Cavero Imuda","Analista De Cga","Operaciones",94.3,92.5,95.5,9,"sup",91.8,"Freddy Oswaldo Loaiza Lozano",1],["Jeison Ivan Vasquez Valdivia","Analista De Gestión Operativa / 12 Hrs","Operaciones",94.1,92.0,95.5,9,"sup",78.5,"Alan Robinson Flores Quinto",0],["Jesus Demetrio Moreyra Flores","Analista De Gestión Operativa / 12 Hrs","Operaciones",92.4,96.0,90.0,9,"sup",75.9,"Alan Robinson Flores Quinto",0],["Julio Alejandro Diaz Estica","Jefe De Investigaciones, Riesgo Y Background Check Ai.","Plus Administrativa",92.2,100.0,86.9,9,"sup",85.5,"Renzo Fernando Moron Rubio",0],["Almendra Gianella Ortega Cruz","Asistente De Bienestar","Bienestar Social",92.0,86.7,95.5,9,"sup",89.1,"Irene Nohelly Marquez Rengifo",1],["Jannet Nancy Torres Mendoza","Asistente De Bienestar","Bienestar Social",91.7,86.7,95.0,9,"sup",90.0,"Irene Nohelly Marquez Rengifo",1],["Karem Carolina Santamaria Davila","Supervisor(a) De Cuenta","Operaciones",90.9,92.5,89.9,9,"sup",74.6,"Hugo Ivan Solano Torres",0],["Katherine Camila Melo Fernandez","Asistente De Marketing","Comunicación Interna",89.9,95.0,86.5,9,"sup",87.0,"Jorge Leonel Aiquipa Vasquez",0],["Alonso Enrique Ingar Gamarra","Analista De Automatizacion E Ia","Control De Gestión",89.5,90.0,89.1,9,"sup",null,"Jhonatan Dennis Linares Linares",0],["Freddy Oswaldo Loaiza Lozano","Supervisor(a) De Cga","Operaciones",89.3,80.0,95.5,8,"sup",80.5,"Yasser Fernando Jara De La Puente",0],["Eder Jesus Guia Moscol","Analista De Gestión Operativa Junior Ii","Operaciones",89.2,82.0,94.0,8,"sup",null,"Alan Robinson Flores Quinto",0],["Calixto Beltran Cajo","Coordinador(a) De Provincia / Sn","Operaciones",89.0,86.7,90.5,9,"sup",71.5,"Marycarmen Perez Bustamante",0],["Yenifer Liz Calle Guzman","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",89.0,85.0,91.8,8,"sup",null,"Daniel Mauricio Quintana Ludeña",0],["Gianella Alexandra Chilca Sueros","Asistente De Marketing","Comunicación Interna",88.9,84.0,92.2,8,"sup",85.4,"Jorge Leonel Aiquipa Vasquez",0],["Luis Angel Crisostomo Huamani","Asistente De Seguridad Electrónica","Seguridad Electrónica",88.8,94.0,85.4,9,"sup",87.0,"Luis Alexander Camarena Vasquez",0],["Bryans Kenneth Martinez Quevedo","Asistente De Sucamec","Sucamec",88.8,83.3,92.5,8,"sup",85.0,"Paola Mercedes Pena Mimbela",0],["Alberto Jose Pinango X","Analista De Gestión Operativa / 08 Hrs","Operaciones",88.7,90.0,87.8,9,"sup",65.5,"Nestor Hugo Huanca Gutierrez",0],["Leo Hurtado Ochoa","Asistente De Desarrollo Y Cultura Organizacional","Desarrollo",88.6,85.0,91.0,8,"sup",83.9,"Maria Angelica Llasa Valverde",0],["Maria Angelica Llasa Valverde","Coordinador(a) De Desarrollo Y Cultura Organizacional","Desarrollo",88.5,88.3,88.6,9,"sup",82.6,"Juan Carlos Idanez Salguero",0],["Sandra Nataly Cerda Neyra","Subgerente De Sistema De Gestión Integrado Y Sostenibilidad","Sgi",88.4,85.0,90.8,8,"sup",68.5,"Melanie Esther Kleiner Winter",0],["Evelin Rosa Rengifo Fanante","Abogado(a)","Plus Administrativa",88.4,83.3,91.8,8,"sup",null,"Julio Alberto Soto Bautista",0],["Yael Patricia Alexandra Herrera Herrera","Auxiliar De Desarrollo Y Cultura Organizacional","Desarrollo",87.8,82.0,91.8,8,"sup",75.1,"Vanessa Antuaned Tapullima Salviati",0],["Paolo Roberto Ochoa Ticona","Analista De Seguridad Electrónica","Seguridad Electrónica",87.5,90.0,85.8,9,"sup",null,"Luis Alexander Camarena Vasquez",0],["Enderson Ahuanari Mozombite","Supervisor(a) De Provincia / No Resid En Prov","Operaciones",87.3,68.3,100.0,8,"sup",null,"Javier Carlos Manzano Laura",0],["Lucero Edith Bustamante Rimarachin","Analista De Salud Ocupacional","Sgi",87.3,80.0,92.1,8,"sup",88.4,"Sandra Nataly Cerda Neyra",1],["Alan Robinson Flores Quinto","Supervisor(a) De Gestión Operativa / 08 Hrs","Operaciones",87.3,90.0,85.5,9,"sup",73.3,"Armando Felix Gomero",0],["Anderson Diego Chavez Garro","Analista De Sistema De Gestión Integrado Y Sostenibilidad","Sgi",87.1,76.7,94.0,8,"sup",80.4,"Sandra Nataly Cerda Neyra",0],["Victor Moises Juarez Alzamora","Supervisor(a) De Cuenta","Operaciones",87.0,85.0,88.4,8,"sup",74.6,"Javier Carlos Manzano Laura",0],["Daniel Omar Marticorena Ojeda","Coordinador(a) De Cuenta / Sn2","Operaciones",87.0,90.0,85.0,7,"sup",76.6,"Javier Carlos Manzano Laura",0],["Jesus Ramon Quiquia Ticona","Asistente De Operaciones","Operaciones",87.0,90.0,85.0,7,"sup",null,"Alberto Jose Pinango X",0],["Liliana Patricia Lopez Fernandez","Jefe De Operaciones Retail","Operaciones",86.8,82.0,90.0,8,"sup",74.2,"Hugo Ivan Solano Torres",0],["Sayra Janeth Manrique Suclupe","Asistente Administrativo / Sn2","Gestión De Personal",86.8,86.0,87.2,9,"sup",67.5,"Irene Recuay Paz",0],["Jhonatan Fidel Castro Arotuma","Analista De Gestión Operativa / 12 Hrs","Operaciones",86.3,86.0,86.5,7,"sup",89.8,"Javier Armando Diaz Salvador",1],["Vivian Alor Cabudivo","Jefe De Gestion De Personal Y Compensaciones","Gestion De Personal Y Compensaciones",86.1,83.3,87.9,8,"sup",64.9,"Juan Carlos Idanez Salguero",0],["Gian Pierre Sandoval Huertas","Coordinador(a) De Provincia / N2","Operaciones",86.1,86.7,85.8,9,"sup",74.4,"Marycarmen Perez Bustamante",0],["Irly Giovana Anton Sernaque","Supervisor(a) De Provincia","Operaciones",86.0,86.7,85.5,9,"sup",70.8,"Edward Omar Calle Cotos",0],["Kevin Steev Artica Hurtado","Analista De Automatizacion E Ia","Control De Gestión",85.9,90.0,83.1,7,"sup",null,"Jhonatan Dennis Linares Linares",0],["Katherine Pierina Macalupu Cordova","Analista De Atracción Del Talento Humano","Atracción De Talento Humano",85.9,85.0,86.5,8,"sup",83.0,"Ingrid Luz Puma Seibt",0],["Javier Armando Diaz Salvador","Coordinador(a) De Gestión Operativa / Sn2","Operaciones",85.5,85.0,85.8,8,"sup",72.4,"Armando Felix Gomero",0],["Irving Javier Esquivel Rodriguez","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",85.5,85.0,85.8,8,"sup",88.3,"Ingrid Luz Puma Seibt",0],["Albert Huaman Venegas","Coordinador(a) De Cuenta / Sn2","Operaciones",85.4,86.0,85.0,7,"sup",81.0,"Jorge Armando Villegas Carrasco",0],["Alex Sender Torres","Coordinador(a) De Cuenta / Sn2","Operaciones",85.4,86.0,85.0,7,"sup",76.1,"Javier Carlos Manzano Laura",0],["Darwin Argenis Quintero Plaza","Asistente De Operaciones","Operaciones",85.2,83.3,86.5,8,"sup",null,"Alberto Jose Pinango X",0],["Aurea Mariel Velasquez Amado","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",85.0,85.0,85.0,6,"cum",75.8,"Ingrid Luz Puma Seibt",0],["Victor Adriano Rafael Begazo Carrion","Asistente De Seguridad Electrónica","Seguridad Electrónica",84.8,84.0,85.4,8,"cum",null,"Luis Alexander Camarena Vasquez",0],["Maria Del Rosario Rios Mendoza","Coordinador(a) De Provincia / Sn","Operaciones",84.6,83.3,85.5,8,"cum",62.6,"Javier Carlos Manzano Laura",0],["Marco Enrique Cabanillas Palomino","Analista De Seguridad Electrónica","Seguridad Electrónica",84.5,90.0,80.9,7,"cum",86.7,"Vladimir Socrates Ccoyllo Ccohua",1],["Herman Antonio Valcarcel Dumet","Coordinador(a) Operativo De Servicios Especiales","Operaciones",84.5,90.0,80.9,7,"cum",70.7,"Alberto Urteaga Fuentes",0],["Marco Antonio Colonia Depaz","Supervisor(a) De Provincia / N2","Operaciones",84.3,83.3,85.0,6,"cum",80.6,"Marycarmen Perez Bustamante",0],["Julio Cesar Yaranga Ramos","Asistente De Cobranzas","Facturación",84.3,83.3,85.0,6,"cum",null,"Stefanny Yanyna Vivanco Mallma",0],["Manuel Enrique Salazar Guzman","Coordinador(a) De Cuenta / Sn2","Operaciones",84.2,82.0,85.8,8,"cum",85.5,"Dario Ernesto Ocharan Rodriguez",0],["Cristian Danilo Sanchez Blanco","Coordinador(a) De Cuenta / Sn2","Operaciones",84.2,82.0,85.8,8,"cum",81.5,"Javier Carlos Manzano Laura",0],["Vladimir Socrates Ccoyllo Ccohua","Coordinador(a) De Seguridad Electronica / N1","Seguridad Electrónica",84.1,95.0,76.9,7,"cum",87.1,"Yasser Fernando Jara De La Puente",0],["Andy Alvarado Chavez","Coordinador(a) De Cuenta / Sn4","Operaciones",83.9,82.0,85.2,6,"cum",null,"Dario Ernesto Ocharan Rodriguez",0],["Raul Cristobal Chocce Echevarria","Coordinador(a) De Cuenta / Sn2","Operaciones",83.9,82.0,85.2,6,"cum",71.2,"Daniel Alejandro Castillo Gonzalez",0],["Ysabel Cristina Rodulfo Rodulfo","Asistente Corporativa","Gerencia General",83.9,80.0,86.5,8,"cum",94.1,"Melanie Esther Kleiner Winter",1],["Javier Carlos Manzano Laura","Jefe De Operaciones Retail","Operaciones",83.8,82.0,85.0,6,"cum",66.1,"Hugo Ivan Solano Torres",0],["Jorge Armando Villegas Carrasco","Coordinador(a) De Cuenta / Sn5","Operaciones",83.8,82.0,85.0,6,"cum",86.3,"Gabriel Cesar Lobo Vega",0],["Armando Felix Gomero","Jefe De Gestión Operativa","Operaciones",83.7,85.0,82.8,6,"cum",62.3,"Nestor Hugo Huanca Gutierrez",0],["Andreina Del Carmen Bernales Ortuno","Auxiliar De Atracción Del Talento Humano","Atracción De Talento Humano",83.5,80.0,85.8,8,"cum",null,"Daniela Elizabeth Rivera Alvarez",0],["Luis Alfredo Moran Herrera","Supervisor(a) De Cuenta","Operaciones",83.5,80.0,85.8,8,"cum",74.5,"Javier Carlos Manzano Laura",0],["Jorge Bejar Melendez","Coordinador(a) De Cuenta / Sn5","Operaciones",83.4,90.0,79.1,7,"cum",71.0,"Liliana Patricia Lopez Fernandez",0],["Gisella Del Socorro Llacsahuanga Velasquez","Asistente Administrativo / Sn2","Gestión De Personal",83.4,86.0,81.6,7,"cum",67.0,"Irene Recuay Paz",0],["Juan Carlos Idanez Salguero","Subgerente De Gestion Humana","Gerencia General",83.2,80.0,85.3,8,"cum",91.8,"Juan Jose Roman Boyanovich",1],["Jorge Leonel Aiquipa Vasquez","Coordinador (a) De Comunicacion Interna Y Marketing","Comunicación Interna",83.0,83.3,82.8,6,"cum",85.8,"Dania Weil Napadenschi",0],["Juan Alberto Vilchez Huarcaya","Analista De Cgo","Operaciones",83.0,95.0,75.0,7,"cum",58.4,"Nestor Hugo Huanca Gutierrez",0],["Carlos Alberto Ayala Perez","Coordinador(a) De Cuenta / Sn2","Operaciones",82.7,82.0,83.2,6,"cum",84.9,"Dario Ernesto Ocharan Rodriguez",0],["Alan Gabriel Custodio Garabito","Supervisor(a) De Provincia / N1","Operaciones",82.6,76.7,86.5,8,"cum",null,"Daniel Alejandro Castillo Gonzalez",0],["Leoncio Mauro Espinoza Trujillo","Supervisor(a) De Provincia / N2","Operaciones",82.6,76.7,86.5,8,"cum",76.4,"Javier Carlos Manzano Laura",0],["Karin Magaly Moron Huaman","Coordinador(a) De Provincia / Sn","Operaciones",82.6,78.3,85.5,8,"cum",70.3,"Marycarmen Perez Bustamante",0],["Karina Victoria Campusmana Silva","Analista De Sistema De Gestión Integrado Y Sostenibilidad","Sgi",82.5,83.3,82.0,6,"cum",83.8,"Sandra Nataly Cerda Neyra",0],["Juan Diego Fernando Gutierrez Riveros","Coordinador(a) De Cuenta / Sn2","Operaciones",82.5,78.0,85.6,8,"cum",87.5,"Jorge Armando Villegas Carrasco",1],["Yasser Fernando Jara De La Puente","Gerente De Proyectos","Proyectos",82.4,82.0,82.6,6,"cum",81.7,"Andre Bilder Ackerman",0],["Leonar Ali Pozo Reategui","Coordinador(a) De Cuenta / Sn2","Operaciones",82.4,78.0,85.4,8,"cum",85.0,"Liliana Patricia Lopez Fernandez",0],["Jeordino Gonzales Capinoa","Coordinador(a) De Cuenta / Sn2","Operaciones",82.3,78.0,85.2,8,"cum",82.0,"Albert Huaman Venegas",0],["Stefanny Yanyna Vivanco Mallma","Coordinador(a) De Facturación Y Cobranzas","Facturación",82.3,77.5,85.5,8,"cum",79.6,"Angel Roberto Vicente Hidalgo",0],["Luis Alexander Camarena Vasquez","Coordinador(a) De Seguridad Electronica / N1","Seguridad Electrónica",82.1,90.0,76.9,7,"cum",80.4,"Yasser Fernando Jara De La Puente",0],["Camila Alejandra Rueda Trelles","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",82.0,77.5,85.0,6,"cum",null,"Daniela Elizabeth Rivera Alvarez",0],["Renzo Alejandro Sanchez Minga","Analista De Gestión Operativa / 12 Hrs","Operaciones",82.0,90.0,76.7,7,"cum",90.0,"Javier Armando Diaz Salvador",0],["Wendy Barrios Lazarte","Supervisor(a) De Cuenta / N1","Operaciones",81.7,75.0,86.1,8,"cum",85.5,"Albert Huaman Venegas",0],["Edgar Prado Quispe","Coordinador(a) De Seguridad / Operac","Operaciones",81.7,86.0,78.8,7,"cum",84.4,"Liliana Patricia Lopez Fernandez",0],["Diego Martin Burgos Ascoy","Supervisor(a) De Provincia / N1","Operaciones",81.5,86.7,78.0,7,"cum",null,"Gian Pierre Sandoval Huertas",0],["Jacomo Renzo Carrillo Saenz","Analista De Gestión Operativa / 12 Hrs","Operaciones",81.5,86.0,78.5,7,"cum",85.3,"Javier Armando Diaz Salvador",0],["Tessi Valeria Rios Tuanama","Abogado(a)","Plus Administrativa",81.3,76.7,84.4,6,"cum",75.5,"Julio Alberto Soto Bautista",0],["Juan Miguel Ortiz Uzuriaga","Jefe De Operaciones Retail","Operaciones",81.2,76.0,84.7,6,"cum",70.5,"Dario Alejandro Cedeno Ascoy",0],["Juan David Bocanegra Valverde","Analista De Atracción Del Talento Humano","Atracción De Talento Humano",81.0,75.0,85.0,6,"cum",73.6,"Ingrid Luz Puma Seibt",0],["Arturo Francisco Garcia Gonzales","Coordinador(a) De Cuenta / Sn2","Operaciones",81.0,74.0,85.8,8,"cum",72.9,"Juan Miguel Ortiz Uzuriaga",0],["Edith Mercedes Valencia Caycho","Coordinador(a) De Cuenta / Sn2","Operaciones",80.9,74.0,85.6,8,"cum",88.4,"Jorge Armando Villegas Carrasco",0],["Ninoska Arelis Yepez Yepez","Coordinador(a) De Cuenta / Sn2","Operaciones",80.9,74.0,85.6,8,"cum",78.6,"Albert Huaman Venegas",0],["David Edmundo Calderon Solano","Coordinador(a) De Cuenta / Sn2","Operaciones",80.7,82.0,79.8,6,"cum",87.3,"Jorge Armando Villegas Carrasco",1],["Carlos Freitez Rico","Coordinador(a) De Cuenta / Sn2","Operaciones",80.7,82.0,79.8,6,"cum",86.5,"Jorge Armando Villegas Carrasco",1],["Diana Milagros Lujan Ulloa","Auxiliar De Desarrollo Y Cultura Organizacional","Desarrollo",80.7,72.0,86.5,8,"cum",null,"Vanessa Antuaned Tapullima Salviati",0],["Susana Adela Montes Ayarza","Subgerente De Logistica","Logistica",80.6,83.3,78.8,6,"cum",73.1,"Juan Jose Roman Boyanovich",0],["Jean Pool Leonardo Palomino Mayorga","Supervisor(a) De Cuenta / N1","Operaciones",80.6,75.0,84.4,6,"cum",null,"Albert Huaman Venegas",0],["Fernando Jesus Coz Ramos","Coordinador(a) De Cuenta / Sn2","Operaciones",80.3,82.0,79.2,6,"cum",74.1,"Jorge Armando Villegas Carrasco",0],["Lizet Del Pilar Tomanguilla Arias","Subgerente De Finanzas","Finanzas",80.3,73.3,85.0,6,"cum",68.4,"Juan Jose Roman Boyanovich",0],["Geraldine Zarumi Caceres Torres","Enfermero(a) Ocupacional","Sgi",79.9,76.7,82.0,6,"cum",86.3,"Sandra Nataly Cerda Neyra",0],["Christian Mauricio Grandez Chavez","Analista De Planeamiento Operativo / 12 Hrs","Operaciones",79.9,70.0,86.5,8,"cum",81.0,"Javier Armando Diaz Salvador",0],["Alexandra Jahaira Sanchez Leyva","Coordinador(a) De Cuenta / Sn2","Operaciones",79.7,80.0,79.4,6,"cum",81.0,"Dario Ernesto Ocharan Rodriguez",0],["Roxana Siapo Burgos","Asistente Administrativo / Sn4","Gestión De Personal",79.7,84.0,76.9,6,"cum",82.7,"Irene Recuay Paz",0],["Aguis Del Carmen Rivas Gonzalez","Supervisor(a) De Cuenta / N1","Operaciones",79.6,80.0,79.4,6,"cum",79.1,"Liliana Patricia Lopez Fernandez",0],["Kimberly Elena Tito Pantoja","Abogado(a)","Plus Administrativa",79.6,73.3,83.8,6,"cum",null,"Julio Alberto Soto Bautista",0],["Jhohan Alex Tolentino Tolentino","Supervisor(a) De Cuenta / N1","Operaciones",79.6,72.5,84.4,6,"cum",null,"Jorge Armando Villegas Carrasco",0],["Josselyn Milagros Lastarria Palomino","Auxiliar De Atracción Del Talento Humano","Atracción De Talento Humano",79.5,70.0,85.8,8,"cum",65.8,"Daniela Elizabeth Rivera Alvarez",0],["Percy William Lopez Gonzales","Supervisor(a) De Cuenta / N1","Operaciones",79.5,77.5,80.9,6,"cum",null,"Daniel Alejandro Castillo Gonzalez",0],["Vanessa Frisel Rengifo Zevallos","Analista De Atracción Del Talento Humano","Atracción De Talento Humano",79.5,82.5,77.5,6,"cum",83.0,"Ingrid Luz Puma Seibt",0],["Rafael Yallico Cama","Asistente De Gestion De Personal","Gestión De Personal",79.4,80.0,79.0,6,"cum",null,"Maria Isarela Gonzales Chuquipiondo",0],["Daniel Mauricio Quintana Ludeña","Analista De Atracción Del Talento Humano","Atracción De Talento Humano",79.1,80.0,78.5,6,"cum",73.6,"Daniela Elizabeth Rivera Alvarez",0],["Nestor Hugo Huanca Gutierrez","Subgerente De Gestión Operativa","Operaciones",78.9,78.0,79.4,6,"cum",null,"Juan Jose Roman Boyanovich",0],["Annett Sheyla Vargas Sanchez","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",78.9,67.5,86.5,8,"cum",null,"Daniela Elizabeth Rivera Alvarez",0],["Kenny Ronald Fernandez Vediz","Coordinador(a) De Provincia / Sn","Operaciones",78.7,80.0,77.8,6,"cum",61.3,"Christian Gonzalo Garcia Chicaisa",0],["Cesar David Roman Lazarte","Coordinador(a) De Cuenta / Sn2","Operaciones",78.7,88.0,72.5,7,"cum",75.4,"Liliana Patricia Lopez Fernandez",0],["Alejandrina Elizabeth Sanchez Nieto","Coordinador(a) De Cuenta / Sn2","Operaciones",78.6,78.0,79.1,6,"cum",50.7,"Albert Huaman Venegas",0],["Dario Alejandro Cedeno Ascoy","Key Account Manager","Operaciones",78.5,77.1,79.4,6,"cum",71.7,"Juan Jose Roman Boyanovich",0],["Richard Fernando Lazaro Pompilla","Analista De Compliance","Sgi",78.5,85.0,74.1,6,"cum",null,"Sandra Nataly Cerda Neyra",0],["Simon Eduardo Martinez Agreda","Asistente De Operaciones","Operaciones",78.5,83.3,75.2,6,"cum",null,"Alberto Jose Pinango X",0],["Cristhian Alonso Neyra Espinoza","Asistente De Retención Del Talento Humano","Desarrollo",78.5,83.3,75.2,6,"cum",65.0,"Gerson Alonso Gonzales Nuñez",0],["Alberto Bryan Quispe Montanez","Analista De Control De Gestion","Control De Gestión",78.3,67.5,85.5,8,"cum",null,"Jhonatan Dennis Linares Linares",0],["Maria Cristina Lenes Flores","Coordinador(a) De Compensaciones","Compensaciones",78.2,83.3,74.8,6,"cum",71.8,"Vivian Alor Cabudivo",0],["Renzo Fernando Moron Rubio","Sub Gerente De Proyectos","Plus Administrativa",78.2,85.0,73.7,6,"cum",null,"Andre Bilder Ackerman",0],["Camila Berenice Curay Beltran","Asistente De Gestion De Personal","Gestión De Personal",78.0,80.0,76.7,6,"cum",74.8,"Maria Isarela Gonzales Chuquipiondo",0],["Danny David Morales Feijoo","Analista De Compensaciones","Compensaciones",77.8,76.7,78.5,6,"cum",78.9,"Maria Cristina Lenes Flores",0],["Roberto Carlos Crisostomo Diaz","Key Account Manager","Operaciones",77.7,75.7,79.1,6,"cum",75.8,"Juan Jose Roman Boyanovich",0],["Gerardo Garcia Perez","Supervisor(a) De Cuenta","Operaciones",77.5,85.0,72.5,6,"cum",71.3,"Liliana Patricia Lopez Fernandez",0],["Rossmery Ruth Luna Evaristo","Asistente De Logistica","Logistica",77.5,76.7,78.0,6,"cum",78.0,"Susana Adela Montes Ayarza",0],["Gina Eduarda Duarte Torres","Supervisor(a) De Provincia / N1","Operaciones",77.4,75.0,79.0,6,"cum",null,"Daniel Alejandro Castillo Gonzalez",0],["Luis Gustavo Cancino Guardamino","Analista De Logística","Logistica",77.2,76.7,77.5,6,"cum",72.7,"Susana Adela Montes Ayarza",0],["Luis Qqueccano Mirano","Jefe De Operaciones De Vigilancia","Operaciones",77.1,82.0,73.9,6,"cum",64.5,"Alberto Urteaga Fuentes",0],["Melanie Geraldine Tello Vega","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",77.0,65.0,85.0,6,"cum",null,"Daniela Elizabeth Rivera Alvarez",0],["Harold Bustamante Lozano","Analista De Tesoreria","Tesoreria",76.9,63.3,86.0,8,"cum",38.7,"Angel Roberto Vicente Hidalgo",0],["Christian Gonzalo Garcia Chicaisa","Jefe De Operaciones Region Norte","Operaciones",76.8,74.0,78.8,6,"cum",58.9,"Gabriel Cesar Lobo Vega",0],["Jose Miguel Tinco Cuya","Asistente De Gestion De Personal","Gestión De Personal",76.8,75.0,78.0,6,"cum",75.1,"Maria Isarela Gonzales Chuquipiondo",0],["Vanessa Antuaned Tapullima Salviati","Analista De Desarrollo Y Cultura Organizacional","Desarrollo",76.5,75.0,77.5,6,"cum",66.2,"Maria Angelica Llasa Valverde",0],["Mayra Alejandra Olaya Maker","Analista De Bienestar","Bienestar Social",76.3,78.3,74.9,6,"cum",null,"Irene Nohelly Marquez Rengifo",0],["Carlos Alberto Cardenas Solis","Coordinador(a) De Cuenta / Sn4","Operaciones",76.2,80.0,73.7,6,"cum",85.9,"Liliana Patricia Lopez Fernandez",1],["Daniel Alejandro Castillo Gonzalez","Jefe De Operaciones Retail","Operaciones",76.2,72.0,79.1,6,"cum",67.9,"Dario Alejandro Cedeno Ascoy",0],["Fernando Abel Armas Trujillo","Coordinador(a) De Cuenta / Sn2","Operaciones",75.5,70.0,79.2,6,"cum",72.2,"Luis Qqueccano Mirano",0],["Carlos Lozano Duran","Country Manager","Gerencia General",75.4,70.0,79.1,6,"cum",null,"Yohan Vargas Navarrete",0],["Nancy Pumaccajia Gutierrez","Asistente Administrativo / Sn2","Gestión De Personal",75.4,84.0,69.6,6,"cum",53.0,"Irene Recuay Paz",0],["Mariela Adriana Larico Rodriguez","Asistente Administrativo / Sn2","Gestión De Personal",75.3,86.0,68.1,7,"cum",67.5,"Irene Recuay Paz",0],["Piero Jesus Navarro Quintana","Supervisor(a) De Provincia / N1","Operaciones",75.2,71.7,77.5,6,"cum",66.4,"Daniel Alejandro Castillo Gonzalez",0],["Moises Samuel Huamani Flores","Analista De Seguridad Electrónica","Seguridad Electrónica",75.1,86.0,67.9,7,"cum",null,"Vladimir Socrates Ccoyllo Ccohua",0],["Yaneth Alejandrina Valencia Alvarez","Jefe De Operaciones Region Sur","Operaciones",75.0,66.0,81.0,6,"cum",63.9,"Dario Alejandro Cedeno Ascoy",0],["Johanna Cristina Alcala Caycho","Asistente Comercial","Comercial",74.9,76.7,73.8,6,"cum",null,"Nadia Mercedes Lino Lopez",0],["Henry Jheyson Mechato Chocca","Asistente Comercial","Comercial",74.9,76.7,73.8,6,"cum",70.3,"Nadia Mercedes Lino Lopez",0],["Olga Lucero Bernabe Gavino","Supervisor(a) De Provincia / N1","Operaciones",74.7,81.7,70.0,6,"cum",64.9,"Marycarmen Perez Bustamante",0],["Miguel Enrique Oviedo Galeano","Coordinador(a) De Cuenta / Sn2","Operaciones",74.7,70.0,77.8,6,"cum",69.3,"Daniel Alejandro Castillo Gonzalez",0],["Maria Isarela Gonzales Chuquipiondo","Coordinador(a) De Gestion De Personal","Gestión De Personal",74.5,78.3,71.9,6,"cum",65.4,"Vivian Alor Cabudivo",0],["Alejandro Luis Rodriguez Samanez","Supervisor(a) De Cuenta","Operaciones",74.2,72.5,75.2,6,"cum",71.8,"Daniel Alejandro Castillo Gonzalez",0],["Josue Javier Pinelo Sullcaray","Asistente De Seguridad Electrónica","Seguridad Electrónica",74.1,82.0,68.9,6,"cum",null,"Vladimir Socrates Ccoyllo Ccohua",0],["Dannia Rivera Buitron","Analista De Gestión Operativa / 12 Hrs","Operaciones",74.1,78.0,71.5,6,"cum",77.5,"Javier Armando Diaz Salvador",0],["Gerson Alonso Gonzales Nuñez","Asistente De Desarrollo Y Cultura Organizacional","Desarrollo",74.0,70.0,76.7,6,"cum",76.3,"Maria Angelica Llasa Valverde",0],["Gerald Jeffri Lescano Palacios","Supervisor(a) De Provincia / No Resid En Prov","Operaciones",74.0,80.0,70.0,6,"cum",65.5,"Marycarmen Perez Bustamante",0],["Alvaro Brante","Gerente De Estrategia E Innovacion","Control De Gestión",73.9,74.0,73.9,6,"cum",null,"Yohan Vargas Navarrete",0],["Gabriel Cesar Lobo Vega","Key Account Manager","Operaciones",73.9,74.3,73.7,6,"cum",73.1,"Juan Jose Roman Boyanovich",0],["Dario Ernesto Ocharan Rodriguez","Jefe De Operaciones Retail","Operaciones",73.8,66.0,79.1,6,"cum",76.0,"Roberto Carlos Crisostomo Diaz",0],["Saulo Salomon Quiquin Paulino","Coordinador(a) De Cuenta / Sn2","Operaciones",73.7,66.0,78.8,6,"cum",72.9,"Luis Qqueccano Mirano",0],["Cesar Antonio Cochola Timana","Auxiliar De Gestion De Personal","Gestión De Personal",73.5,80.0,69.2,6,"cum",null,"Camila Berenice Curay Beltran",0],["Camila Valeria Rodriguez Hurtado","Asistente Comercial","Comercial",73.5,75.0,72.5,6,"cum",null,"Nadia Mercedes Lino Lopez",0],["Erik Josset Challco Chapilliquen","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",73.4,87.5,64.0,7,"cum",85.5,"Daniel Mauricio Quintana Ludeña",0],["Stefanny Geraldine Castro Roque","Analista De Gestion De Personal","Gestión De Personal",73.3,82.0,67.5,6,"cum",79.2,"Maria Isarela Gonzales Chuquipiondo",0],["Sandra Carola Palomino Penaran","Coordinador(a) De Cuenta / Sn2","Operaciones",73.3,74.0,72.8,6,"cum",79.2,"Albert Huaman Venegas",0],["Cristhian Daniel Costales Soto","Asistente De Retención Del Talento Humano","Desarrollo",73.2,70.0,75.2,6,"cum",77.5,"Gerson Alonso Gonzales Nuñez",0],["Taylor David Diaz Marin","Asistente De Retención Del Talento Humano","Desarrollo",73.2,70.0,75.2,6,"cum",85.0,"Gerson Alonso Gonzales Nuñez",0],["Rossemery Consuelo Santillan Gutierrez","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",73.2,72.5,73.8,6,"cum",null,"Daniela Elizabeth Rivera Alvarez",0],["Lucero Melchorita Valentin Bernaola","Abogado(a)","Plus Administrativa",73.2,73.3,73.1,6,"cum",73.1,"Julio Alberto Soto Bautista",0],["Noelia Katherine Taipicuri Quintana","Jefe De Atraccion Del Talento Humano","Atracción De Talento Humano",73.0,73.3,72.8,6,"cum",67.5,"Juan Carlos Idanez Salguero",0],["Christian Alexander Zapana Vasquez","Coordinador(a) De Cuenta / Sn2","Operaciones",72.8,80.0,67.9,6,"cum",71.9,"Liliana Patricia Lopez Fernandez",0],["Alvaro Marcial Castro Bautista","Coordinador(a) De Flota","Logistica",72.5,76.7,69.6,6,"cum",null,"Susana Adela Montes Ayarza",0],["Clarit Antonio Zavaleta Alejos","Coordinador(a) De Operaciones","Operaciones",72.5,76.7,69.7,6,"cum",71.5,"Roberto Carlos Crisostomo Diaz",0],["Ugo Naggib Caceres Tejeda","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",72.4,85.0,64.0,6,"cum",null,"Daniela Elizabeth Rivera Alvarez",0],["Miguel Antonio Valle Hernandez","Supervisor(a) De Cuenta","Operaciones",72.3,75.0,70.5,6,"cum",67.5,"Juan Miguel Ortiz Uzuriaga",0],["Maryrosa Vicente Salazar","Asistente De Contabilidad","Contabilidad",72.3,75.0,70.5,6,"cum",64.9,"Lucy Aurora Bellido Castro",0],["Fiorella Amoretti Villanueva","Analista De Gestion De Personal","Gestión De Personal",72.2,78.0,68.3,6,"cum",67.0,"Maria Isarela Gonzales Chuquipiondo",0],["Lucy Aurora Bellido Castro","Jefe De Contabilidad","Contabilidad",72.1,72.5,71.9,6,"cum",60.2,"Lizet Del Pilar Tomanguilla Arias",0],["Janneth Katherine Tito Mamani","Asistente De Soporte Comercial","Comercial",72.0,70.0,73.2,6,"cum",null,"Nadia Mercedes Lino Lopez",0],["Beatriz Fortunata Gastelu Grandez","Analista De Gestión Operativa / 08 Hrs","Operaciones",71.7,76.7,68.3,6,"cum",65.6,"Alberto Jose Pinango X",0],["Norma Elizabeth Iriarte Zegarra","Asistente De Retención Del Talento Humano","Desarrollo",71.7,83.3,64.0,6,"cum",79.9,"Gerson Alonso Gonzales Nuñez",0],["Diego Alonso Parado Vega","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",71.7,67.5,74.5,6,"cum",70.7,"Daniela Elizabeth Rivera Alvarez",0],["Lidia Rodriguez Cruz","Asistente De Retención Del Talento Humano","Desarrollo",71.7,83.3,64.0,6,"cum",79.3,"Gerson Alonso Gonzales Nuñez",0],["Paola Mercedes Pena Mimbela","Coordinador(a) De Sucamec","Sucamec",71.5,75.0,69.2,6,"cum",58.9,"Juan Carlos Idanez Salguero",0],["Emily Mireya Ruiz Altamirano","Asistente De Contabilidad","Contabilidad",71.5,75.0,69.2,6,"cum",65.0,"Lucy Aurora Bellido Castro",0],["Axzael Natanael Mendoza Loyo","Supervisor(a) De Provincia / No Resid En Prov","Operaciones",71.3,73.3,70.0,6,"cum",78.5,"Yaneth Alejandrina Valencia Alvarez",0],["Ana Rosa Villegas Anticona","Analista De Contabilidad","Contabilidad",71.0,75.0,68.3,6,"cum",58.1,"Lucy Aurora Bellido Castro",0],["Jose Luis Briceno Ravines","Coordinador(a) De Cuenta / Sn2","Operaciones",70.9,80.0,64.8,6,"cum",75.3,"Dario Ernesto Ocharan Rodriguez",0],["Wendy Esther Gomez Burga","Asistente De Retención Del Talento Humano","Desarrollo",70.9,66.7,73.8,6,"cum",75.7,"Gerson Alonso Gonzales Nuñez",0],["Anibal Javier Escobedo Monsalve","Supervisor(a) De Cuenta / N1","Operaciones",70.8,70.0,71.2,6,"cum",72.6,"Liliana Patricia Lopez Fernandez",0],["Yesenia Maricruz Linarez Del Aguila","Asistente De Facturación","Facturación",70.8,70.0,71.2,6,"cum",71.5,"Stefanny Yanyna Vivanco Mallma",0],["Fernando Martin Apaza Arotinco","Supervisor(a) De Cuenta / N1","Operaciones",70.7,65.0,74.5,6,"cum",null,"Daniel Alejandro Castillo Gonzalez",0],["Alberto Urteaga Fuentes","Key Account Manager","Operaciones",70.6,75.7,67.2,6,"cum",71.7,"Juan Jose Roman Boyanovich",0],["Hugo Ivan Solano Torres","Key Account Manager","Operaciones",70.5,75.7,67.1,6,"cum",71.7,"Juan Jose Roman Boyanovich",0],["Percy Fernando Zapata Cordero","Supervisor(a) De Cuenta","Operaciones",70.5,71.7,69.6,6,"cum",72.2,"Daniel Alejandro Castillo Gonzalez",0],["Piero Orlando Nevado Mendizabal","Coordinador(a) De Cuenta / Sn2","Operaciones",70.4,74.0,67.9,6,"cum",74.8,"Juan Miguel Ortiz Uzuriaga",0],["Delfina Yolanda Verastegui Castaneda","Coordinador(a) De Cuenta / Sn2","Operaciones",70.4,74.0,67.9,6,"cum",null,"Juan Miguel Ortiz Uzuriaga",0],["Sofia Teresa Llontop Espinoza","Analista De Contabilidad","Contabilidad",70.3,70.0,70.5,6,"cum",52.1,"Lucy Aurora Bellido Castro",0],["Dayana Josefina Negron Negron","Supervisor(a) De Cuenta","Operaciones",70.1,72.5,68.5,6,"cum",73.9,"Dario Ernesto Ocharan Rodriguez",0],["Fanny Sandra Perez Lavado","Analista De Facturacion","Facturación",70.1,80.0,63.5,6,"cum",69.5,"Stefanny Yanyna Vivanco Mallma",0],["Jhair Antonio Tamariz Robles","Analista De Planeamiento Operativo / 12 Hrs","Operaciones",70.1,74.0,67.5,6,"cum",74.9,"Javier Armando Diaz Salvador",0],["Joselin Del Rosario Baldarrago Benites","Analista De Planeamiento Operativo / 08 Hrs","Operaciones",70.0,70.0,70.0,6,"req",83.0,"Beatriz Fortunata Gastelu Grandez",0],["Marycarmen Perez Bustamante","Jefe De Operaciones Region Norte","Operaciones",70.0,72.0,68.8,6,"cum",63.6,"Dario Alejandro Cedeno Ascoy",0],["Erica Roxana Gaona Garcia","Analista De Planeamiento Operativo Senior / 12 Hrs","Operaciones",69.6,78.0,64.0,6,"req",78.0,"Beatriz Fortunata Gastelu Grandez",0],["Ana Cristina Ramirez Mendez","Analista De Planeamiento Operativo Senior / 12 Hrs","Operaciones",69.6,78.0,64.0,6,"req",83.0,"Beatriz Fortunata Gastelu Grandez",0],["Jaime Andres Huamani Apaza","Coordinador(a) De Cuenta / Sn2","Operaciones",69.5,66.0,71.9,6,"req",73.1,"Albert Huaman Venegas",0],["Ramón Eduardo Reyes Ruiz","Country Manager","Gerencia General",69.3,65.0,72.2,6,"req",null,"Yohan Vargas Navarrete",0],["Yasmin Roxana Rimachi Osorio","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",69.2,62.5,73.8,6,"req",null,"Daniel Mauricio Quintana Ludeña",0],["Julio Cesar Jorge Vega La Rosa","Asistente De Atracción Del Talento Humano","Atracción De Talento Humano",69.2,62.5,73.8,6,"req",null,"Daniel Mauricio Quintana Ludeña",0],["Mijail Esteban Trujillo Pajares","Analista De Seguridad Electrónica","Seguridad Electrónica",69.1,70.0,68.5,6,"req",null,"Vladimir Socrates Ccoyllo Ccohua",0],["Evelyn Patricia Romero Purizaca","Asistente De Contabilidad","Contabilidad",68.5,70.0,67.5,6,"req",null,"Lucy Aurora Bellido Castro",0],["William Manuel Silva Minaya","Coordinador(a) De Cuenta / Sn2","Operaciones",68.3,70.0,67.2,6,"req",68.1,"Juan Miguel Ortiz Uzuriaga",0],["Rufina Bertila Robles Mendoza","Asistente De Desarrollo Y Cultura Organizacional","Desarrollo",68.2,66.7,69.2,6,"req",56.4,"Maria Angelica Llasa Valverde",0],["Antonio Salinas Contreras","Coordinador(a) De Cuenta / Sn2","Operaciones",67.7,68.0,67.6,6,"req",63.5,"Luis Qqueccano Mirano",0],["Lidia Elena Olivera Camones","Analista De Facturación Y Cobranza","Facturación",66.6,76.7,59.9,6,"req",74.6,"Stefanny Yanyna Vivanco Mallma",0],["Edinson Bladimir Vicente Lopez Salvador","Analista Legal Administrativo","Plus Administrativa",66.2,71.7,62.5,6,"req",70.3,"Julio Alberto Soto Bautista",0],["Daniela Elizabeth Rivera Alvarez","Coordinador(a) Jr. De Atración Del Talento Humano","Atracción De Talento Humano",65.9,65.0,66.6,6,"req",75.0,"Noelia Katherine Taipicuri Quintana",0],["Nadia Mercedes Lino Lopez","Subgerente De Gestión Comercial","Comercial",65.8,75.0,59.6,6,"req",75.6,"Juan Jose Roman Boyanovich",0],["Jhonny Vasquez Guerra","Analista De Gestión Operativa / 08 Hrs","Operaciones",65.7,76.7,58.3,6,"req",78.2,"Alan Robinson Flores Quinto",0],["Juan Jose Roman Boyanovich","Country Manager","Gerencia General",65.6,65.0,65.9,6,"req",72.7,"Yohan Vargas Navarrete",0],["Jose Armando Indriago Marin","Analista De Planeamiento Operativo / 12 Hrs","Operaciones",65.5,70.0,62.5,6,"req",74.3,"Beatriz Fortunata Gastelu Grandez",0],["Luis Elesban Licera Fernandez","Analista De Planeamiento Operativo / 12 Hrs","Operaciones",65.5,70.0,62.5,6,"req",82.5,"Beatriz Fortunata Gastelu Grandez",0],["Esteban Paul Pichilingue Martinez","Analista De Planeamiento Operativo Senior / 12 Hrs","Operaciones",65.5,70.0,62.5,6,"req",83.0,"Beatriz Fortunata Gastelu Grandez",0],["Jose Antonio Tello Jimenez","Analista De Infraestructura Y Software","Ti - Soporte",65.5,70.0,62.5,6,"req",81.3,"Vilma Mercedes Falconi Nieto",0],["Joseph Americo Vilcanina Herrera","Auxiliar De Gestion De Personal","Gestión De Personal",65.5,70.0,62.5,6,"req",null,"Maria Isarela Gonzales Chuquipiondo",0],["Anthony Mauro Alarcon Rivas","Coordinador(a) De Provincia / Sn","Operaciones",65.3,75.0,58.8,6,"req",57.6,"Yaneth Alejandrina Valencia Alvarez",0],["Betto Jhulino Pajuelo Rojas","Jefe De Grupo / Rpy","Operaciones",65.2,70.0,62.0,6,"req",null,"Marycarmen Perez Bustamante",0],["Jeffry Antony Rivas Rivas","Auxiliar De Desarrollo Y Cultura Organizacional","Desarrollo",65.1,68.0,63.2,6,"req",65.5,"Gerson Alonso Gonzales Nuñez",0],["Stefania Alexandra Agreda Brun","Auxiliar De Gestion De Personal","Gestión De Personal",65.0,70.0,61.7,6,"req",null,"Maria Isarela Gonzales Chuquipiondo",0],["Natalia Elizabeth Perez Quesada","Analista De Compras","Logistica",65.0,70.0,61.7,6,"req",null,"Susana Adela Montes Ayarza",0],["Jackeline Camayo Montero","Asistente Administrativo / Sn2","Gestión De Personal",64.9,68.0,62.9,6,"req",47.1,"Irene Recuay Paz",0],["Heidy Marily Sandoval Sernaque","Supervisor(a) De Provincia","Operaciones",64.8,66.7,63.5,6,"req",65.1,"Marycarmen Perez Bustamante",0],["Yohan Vargas Navarrete","Vicepresidenta De Operaciones","Dirección",64.8,72.5,59.8,6,"req",null,"Gabriel Lerner Heilbraun",0],["Jaime Roberto Jacinto Montalvan","Analista De Inmuebles","Logistica",64.6,70.0,61.0,6,"req",71.9,"Susana Adela Montes Ayarza",0],["Ricardo Juarez Sandoval","Supervisor(a) De Provincia / No Resid En Prov","Operaciones",64.5,70.0,60.8,6,"req",null,"Yaneth Alejandrina Valencia Alvarez",0],["Victor Andre Nicho Pinedo","Auxiliar De Soporte Técnico","Ti - Soporte",64.5,67.5,62.5,6,"req",null,"Vilma Mercedes Falconi Nieto",0],["Dixon Orlando Teran Sanabria","Analista De Cga","Operaciones",64.5,67.5,62.5,6,"req",null,"Freddy Oswaldo Loaiza Lozano",0],["Juan Jose Palacios Gamarra","Analista De Cga","Operaciones",64.4,65.0,64.0,6,"req",null,"Freddy Oswaldo Loaiza Lozano",0],["Dyanna Janett Yanqui Quijandria","Analista De Compensaciones","Compensaciones",64.3,67.5,62.2,6,"req",60.8,"Maria Cristina Lenes Flores",0],["Edwin Garcia Basilio","Analista De Cga","Operaciones",64.0,67.5,61.7,6,"req",null,"Freddy Oswaldo Loaiza Lozano",0],["Mariel Alessandra Mendoza Ubilluz","Auxiliar Legal","Plus Administrativa",64.0,70.0,60.0,6,"req",67.5,"Julio Alberto Soto Bautista",0],["Alexander Ronny Liao Rojas","Analista De Gestión Operativa / 12 Hrs","Operaciones",63.9,66.0,62.5,6,"req",null,"Beatriz Fortunata Gastelu Grandez",0],["Angel Roberto Vicente Hidalgo","Jefe De Finanzas","Finanzas",63.9,68.0,61.3,6,"req",null,"Lizet Del Pilar Tomanguilla Arias",0],["Enmary Coromoto Riera Sanchez","Supervisor(a) De Provincia / No Resid En Prov","Operaciones",63.8,68.3,60.8,6,"req",null,"Javier Carlos Manzano Laura",0],["Karina Milagros Alejandrina Becerra Flores","Analista De Compensaciones","Compensaciones",63.7,68.0,60.8,6,"req",75.9,"Maria Cristina Lenes Flores",0],["Abimael Oswaldo Quispe Saavedra","Analista De Cga","Operaciones",63.5,65.0,62.5,6,"req",68.5,"Freddy Oswaldo Loaiza Lozano",0],["Elard Brayan Ccahuana Huarca","Auxiliar De Atracción Del Talento Humano","Atracción De Talento Humano",63.4,62.5,64.0,6,"req",null,"Ingrid Luz Puma Seibt",0],["Cesar Gilmar Guerrero Lescano","Analista De Planeamiento Operativo / 12 Hrs","Operaciones",63.4,66.0,61.7,6,"req",78.2,"Beatriz Fortunata Gastelu Grandez",0],["Jherico Bryan Mancisidor Troncos","Asistente De Soporte Técnico","Ti - Soporte",63.2,68.0,60.0,6,"req",65.8,"Vilma Mercedes Falconi Nieto",0],["Gonzalo Martin Delgado Vizcardo","Jefe De Operaciones Región Centro","Operaciones",63.1,66.0,61.3,6,"req",57.4,"Gabriel Cesar Lobo Vega",0],["Jefferson Stuard Guidiche Canepa","Coordinador(a) De Cuenta / Sn3","Operaciones",63.1,66.0,61.3,6,"req",58.1,"Luis Qqueccano Mirano",0],["Aldair Olivera Escobar","Supervisor(a) De Cuenta / N1","Operaciones",63.1,65.0,61.9,6,"req",65.1,"Luis Qqueccano Mirano",0],["Isabel Alondra Aguado Hernandez","Asistente Administrativo / Sn2","Gestión De Personal",62.8,66.0,60.6,6,"req",50.8,"Irene Recuay Paz",0],["Carla Belen Aviles Naupas","Asistente De Bienestar","Bienestar Social",62.8,66.0,60.7,6,"req",null,"Irene Nohelly Marquez Rengifo",0],["Irene Recuay Paz","Analista De Gestion De Personal","Gestión De Personal",62.8,68.6,59.0,6,"req",61.3,"Maria Isarela Gonzales Chuquipiondo",0],["Fabrizzio Eduardo Astete Cervantes","Analista De Seguridad Electrónica","Seguridad Electrónica",62.7,72.5,56.1,6,"req",null,"Vladimir Socrates Ccoyllo Ccohua",0],["Manuel Antonio Seminario Sandoval","Supervisor(a) De Cuenta / N1","Operaciones",62.5,65.0,60.8,6,"req",null,"Daniel Alejandro Castillo Gonzalez",0],["Yoon Reber Macuri Chuquichaico","Coordinador(a) De Cuenta / Sn2","Operaciones",62.4,64.0,61.3,6,"req",64.3,"Luis Qqueccano Mirano",0],["Diego Armando Dominguez Fernandini","Coordinador(a) De Tesorería","Tesoreria",61.9,64.0,60.4,6,"req",67.9,"Angel Roberto Vicente Hidalgo",0],["Edward Omar Calle Cotos","Coordinador(a) De Provincia / N3","Operaciones",61.8,63.3,60.8,6,"req",50.6,"Marycarmen Perez Bustamante",0],["Daniel Paul Minaya Huamani","Abogado(a)","Plus Administrativa",61.5,60.0,62.5,6,"req",71.5,"Julio Alberto Soto Bautista",0],["Diego Alonzo Raya Conde","Analista De Seguridad Electrónica","Seguridad Electrónica",60.7,67.5,56.1,6,"req",80.7,"Luis Alexander Camarena Vasquez",0],["Irene Nohelly Marquez Rengifo","Coordinador(a) De Bienestar Social","Bienestar Social",60.6,71.7,53.1,6,"req",68.9,"Juan Carlos Idanez Salguero",0],["Dania Weil Napadenschi","Jefe De Marketing","Comunicación Interna",60.4,72.0,52.6,6,"req",71.3,"Andre Bilder Ackerman",0],["Kirssy Milagritos Castro Salas","Asistente De Contabilidad","Contabilidad",60.0,67.5,55.0,6,"req",null,"Lucy Aurora Bellido Castro",0],["Italo Yovanni Gonzales Quispe","Analista De Cga","Operaciones",60.0,67.5,55.0,6,"req",70.8,"Freddy Oswaldo Loaiza Lozano",0],["Wilson Raul Grande Yucra","Coordinador(a) De Provincia / Sn","Operaciones",60.0,61.7,58.8,6,"req",70.1,"Yaneth Alejandrina Valencia Alvarez",0],["Ronal Jairo Munante Curo","Supervisor(a) De Cuenta / N1","Operaciones",59.4,62.5,57.2,6,"req",null,"Luis Qqueccano Mirano",0],["Ingrid Luz Puma Seibt","Coordinador(a) Senior De Atracción Del Talento Humano","Atracción De Talento Humano",59.4,68.3,53.5,6,"req",52.5,"Noelia Katherine Taipicuri Quintana",0],["Alex Agurto Calle Juarez","Jefe De Operaciones Retail","Operaciones",59.0,66.0,54.3,6,"req",null,"Roberto Carlos Crisostomo Diaz",0],["Ali Lopez Tamani","Analista De Cga","Operaciones",59.0,65.0,55.0,6,"req",null,"Freddy Oswaldo Loaiza Lozano",0],["Luis Arturo Berrio Villafuerte","Analista De Gestión Operativa / 08 Hrs","Operaciones",58.7,80.0,44.5,3,"req",66.4,"Javier Armando Diaz Salvador",0],["Samir Alcides Cabrera Estrella","Supervisor(a) De Cuenta","Operaciones",58.5,62.5,55.8,6,"req",64.7,"Luis Qqueccano Mirano",0],["Michael Richard Cosme Casas","Coordinador(a) De Cuenta / Sn2","Operaciones",58.5,64.0,54.9,6,"req",65.2,"Luis Qqueccano Mirano",0],["Elvia Mercedes Arredondo Catano","Coordinador(a) De Cuenta / Sn2","Operaciones",58.4,64.0,54.7,6,"req",63.4,"Luis Qqueccano Mirano",0],["Sonia Jhanet Rojas Quispe","Asistente Legal Administrativo","Plus Administrativa",58.3,70.0,50.5,6,"req",null,"Julio Alberto Soto Bautista",0],["Wilson Vergara Puertas","Coordinador(a) De Cuenta / Sn2","Operaciones",58.2,64.0,54.3,6,"req",76.0,"Luis Qqueccano Mirano",0],["Melanie Esther Kleiner Winter","Vicepresidenta De Personas Y Sostenibilidad","Dirección",57.8,65.0,52.9,6,"req",null,"Gabriel Lerner Heilbraun",0],["Alessandra Ayllien Campuzano Canepa","Analista De Planeamiento Operativo Junior Ii / 12 Hrs","Operaciones",57.5,50.0,62.5,6,"req",null,"Beatriz Fortunata Gastelu Grandez",0],["Virginia Aranibar Salas","Analista De Gestión Operativa / 12 Hrs","Operaciones",57.1,76.0,44.5,3,"req",67.8,"Javier Armando Diaz Salvador",0],["Dina Nereyda Gomez Yalico","Asistente De Bienestar","Bienestar Social",57.1,66.0,51.2,6,"req",67.8,"Irene Nohelly Marquez Rengifo",0],["Pilar Alcazar Negreiros","Asistente De Almacén","Logistica",57.0,66.7,50.5,6,"req",76.3,"Susana Adela Montes Ayarza",0],["Nicolas Jose Carlos Chumbes Chanca","Asistente De Almacén","Logistica",57.0,66.7,50.5,6,"req",83.1,"Susana Adela Montes Ayarza",0],["Evelyn Karina Flores Ledesma","Vicepresidenta De Finanzas","Dirección",56.7,62.5,52.8,6,"req",null,"Gabriel Lerner Heilbraun",0],["Edith Elena Bellido Olivera","Asistente De Contabilidad","Contabilidad",56.6,65.0,51.0,6,"req",58.5,"Lucy Aurora Bellido Castro",0],["Enrique Fernando Sayers Reyes","Asistente De Almacén","Logistica",55.6,63.3,50.5,6,"req",84.7,"Susana Adela Montes Ayarza",0],["Miguel Vladimir Gomez Guerrero","Analista De Planeamiento Operativo / 12 Hrs","Operaciones",55.4,62.0,51.0,6,"req",76.4,"Beatriz Fortunata Gastelu Grandez",0],["Carmen Rosa Carbajal Robles","Asistente De Facturación","Facturación",55.3,62.5,50.5,6,"req",72.4,"Stefanny Yanyna Vivanco Mallma",0],["Jhoselyn Vanesa Gomez Sedano","Asistente De Operaciones","Operaciones",54.7,63.3,49.0,3,"req",null,"Beatriz Fortunata Gastelu Grandez",0],["Jonathan Joel Moscoso Heras","Asistente De Operaciones","Operaciones",53.2,63.3,46.5,6,"req",null,"Alberto Jose Pinango X",0],["Andre Bilder Ackerman","Vicepresidente De Crecimiento E Innovación","Dirección",53.1,62.5,46.9,6,"req",null,"Gabriel Lerner Heilbraun",0],["Franklin Rolando Garcia Arias","Analista De Cga","Operaciones",53.0,50.0,55.0,6,"req",73.5,"Freddy Oswaldo Loaiza Lozano",0],["Miriam Milagros Flores Castillejo","Asistente De Facturación","Facturación",52.6,60.0,47.8,6,"req",70.0,"Stefanny Yanyna Vivanco Mallma",0],["Jorge Luis Bulnes Burgos","Supervisor(a) De Provincia / N1","Operaciones",52.3,48.3,55.0,6,"req",50.6,"Karin Magaly Moron Huaman",0],["Miguel Angel Rivera Diaz","Supervisor(a) De Provincia","Operaciones",51.7,46.7,55.0,6,"req",65.0,"Karin Magaly Moron Huaman",0],["Erika Elizabeth Lujan Quichiz","Analista De Gestión Operativa Junior I / 12 Hrs","Operaciones",51.6,66.0,42.0,3,"req",null,"Beatriz Fortunata Gastelu Grandez",0],["Angelica Esperanza Ruesta Sanchez","Coordinador(a) De Provincia / Sn","Operaciones",51.3,65.0,42.2,3,"req",51.2,"Yaneth Alejandrina Valencia Alvarez",0],["Gerson Ivan Mori Piscoya","Analista De Gestión Operativa / 12 Hrs","Operaciones",51.2,68.0,40.0,3,"req",84.2,"Alan Robinson Flores Quinto",0],["David Edmundo Garcia Pastor","Coordinador(a) De Cuenta / Sn2","Operaciones",48.8,64.0,38.6,3,"req",null,"Luis Qqueccano Mirano",0],["Jorge Alex Timana Gomez","Supervisor(a) De Provincia / No Resid En Prov","Operaciones",47.5,66.7,34.7,3,"req",null,"Marycarmen Perez Bustamante",0],["Warren Yeltsyn Gilvonio Llashag","Analista De Cga","Operaciones",47.3,65.0,35.5,3,"req",65.1,"Freddy Oswaldo Loaiza Lozano",0],["Judith Olivera Escobar","Coordinador(a) De Cuenta / Sn2","Operaciones",45.7,64.0,33.5,3,"req",72.4,"Luis Qqueccano Mirano",0],["Estefany Yesenia Vega Rojas","Asistente De Facturación","Facturación",42.0,60.0,30.0,3,"req",62.3,"Stefanny Yanyna Vivanco Mallma",0],["Oswaldo Sergio Villanueva Flores","Asistente De Almacén","Logistica",31.3,63.3,10.0,3,"cum",75.9,"Susana Adela Montes Ayarza",0]];
+const VANE = false;
+const ZONA = [];
+const CES2 = [["Abner Jhosephilliph Pereda Olivos","Operaciones",80.3,"TERMINO DE CONTRATO","COLABORADOR/MOTIVO PERSONAL/OTRO",6],["Luigie Abraham Castillon Campodonico","Gestión De Personal",68.0,"TERMINO DE CONTRATO","COLABORADOR/MEJORA LABORAL/OTRO",6],["Geraldine Rocio Yerba Pacompia","Operaciones",65.5,"RENUNCIA","COLABORADOR/MOTIVO PERSONAL/OTRO",6],["Virgilia Isabel Hernandez Gamero","Operaciones",61.0,"RENUNCIA","COLABORADOR/PROBLEMA LABORAL/OTRO",6],["Yerson Ricardo Delgado Linares","Atracción De Talento Humano",58.0,"TERMINO DE CONTRATO","EMPRESA/BAJO RENDIMIENTO/NO SE AJUSTA AL PERFIL",6]];
+const LIC = 2;
+const TOTAL_LISTA = 317;
+const PREV1 = {rg:72.8, ob:75.1, co:71.2, n:307};
+const CATS2 = {exc:{l:'Resultados excepcionales',c:'cat-exc'},sup:{l:'Supera las expectativas',c:'cat-sup'},cum:{l:'Cumple con lo esperado',c:'cat-cum'},req:{l:'Requiere mejora',c:'cat-req'},no:{l:'No cumple con el estándar',c:'cat-no'}};
+const BELL_2 = (function(){
+  const keys=['no','req','cum','sup','exc'], full={no:'No cumple con el estándar',req:'Requiere mejora',cum:'Cumple con lo esperado en el puesto',sup:'Supera las expectativas del puesto',exc:'Resultados excepcionales constantes'};
+  return keys.map(k=>{const n=D2.filter(p=>p[7]===k).length; return {l:full[k], pct:+(n*100/D2.length).toFixed(2), n};});
+})();
+const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : 0;
+function renderDiag2(){
+  BELL_CATS = BELL_2;
+  const n = D2.length, rg = avg(D2.map(p=>p[3])), ob = avg(D2.map(p=>p[4])), co = avg(D2.map(p=>p[5]));
+  const g = getCat(rg);
+  const lids = D2.filter(p=>p[6]===9).length, zona = D2.filter(p=>p[6]===3||p[6]===1).length;
+  const exc = D2.filter(p=>p[7]==='exc'||p[7]==='sup').length;
+  const reqno = D2.filter(p=>p[7]==='req'||p[7]==='no').length;
+  const cmp = D2.filter(p=>p[8]!==null&&p[8]!==undefined), up = cmp.filter(p=>p[3]-p[8]>=0.5).length, dn = cmp.filter(p=>p[8]-p[3]>=0.5).length;
+  const areas = {};
+  D2.forEach(p=>{(areas[p[2]]=areas[p[2]]||[]).push(p[3]);});
+  const al = Object.entries(areas).filter(([k,v])=>v.length>=3).map(([k,v])=>({k,n:v.length,v:avg(v)})).sort((a,b)=>b.v-a.v);
+  const bar = (r,best)=>{
+    const col = r.v>=85?'#2bd5c4':r.v>=70?'#3ab8aa':r.v>=40?'#f5c06a':'#f07070';
+    const tc = r.v>=85?'#00403a':r.v>=70?'#c9f2ed':'#3a2c10';
+    return `<div class="br"><span class="bl" style="width:190px">${r.k} · ${r.n} pers.</span><div class="bt"><div class="bf" style="width:${r.v.toFixed(0)}%;background:${col}"><span class="bv" style="color:${tc}">${r.v.toFixed(1)}%</span></div></div></div>`;
+  };
+  const m = document.getElementById('p1');
+  // reutiliza la tarjeta "Escala de calificaciones" del periodo anterior
+  const tmpl = window.__ESCALA_HTML || '';
+  m.innerHTML = tmpl + `
+    <div class="big">
+      <div style="text-align:center;min-width:140px"><div style="font-size:12px;color:#2bd5c4;font-weight:500">RESULTADO 2026 - 2</div><div style="font-size:52px;font-weight:700;color:#2bd5c4;line-height:1">${rg.toFixed(1)}%</div><div style="font-size:12px;color:#c5c5c5;margin-top:4px">${n} colaboradores evaluados</div></div>
+      <div style="width:1px;height:80px;background:#454545"></div>
+      <div style="flex:1;min-width:220px"><div style="font-size:16px;font-weight:600;color:#fff;margin-bottom:6px">${g.l}</div>
+        <div style="font-size:13px;color:#c5c5c5;line-height:1.6">Categoría <strong style="color:#fff">${g.l}</strong>. Brecha interna: competencias (${co.toFixed(1)}%) vs objetivos (${ob.toFixed(1)}%).</div>
+      </div>
+      <div style="width:1px;height:80px;background:#454545"></div><div class="bell-wrap">${bellCurveSVG()}</div>
+    </div>
+    <div class="st"><span class="snum">1</span>Resultados 2026 - 2</div>
+    <div class="card">
+      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end">
+        ${[['Evaluados',n,100,'#4a8f87','#c9f2ed',''],['Objetivos %',ob.toFixed(1),ob,'#4a8f87','#c9f2ed','%'],['Competencias %',co.toFixed(1),co,'#4a8f87','#c9f2ed','%'],['Resultado general',rg.toFixed(1),rg,rg>=70?'#2bd5c4':'#f5c06a',rg>=70?'#00403a':'#3a2c10','%']].map(x=>`<div style="flex:1;min-width:90px"><div style="font-size:11.5px;color:#c5c5c5;text-align:center;margin-bottom:8px">${x[0]}</div><div class="vchart" style="gap:8px"><div class="vbar-wrap"><div class="vbar-cont"><div class="vbar" style="height:${Math.max(8,Math.min(100,x[2])).toFixed(0)}%;background:${x[3]}"><span style="font-size:11px;color:${x[4]}">${x[1]}${x[5]}</span></div></div></div></div></div>`).join('')}
+      </div>
+    </div>
+    <div class="st"><span class="snum">2</span>Comparativo 2026 - 1 → 2026 - 2</div>
+    <div class="card">${[['Resultado general',PREV1.rg,rg],['Objetivos',PREV1.ob,ob],['Competencias',PREV1.co,co]].map(x=>{const d=x[2]-x[1];return `<div class="br"><span class="bl" style="width:130px">${x[0]}</span><div style="flex:1"><div class="bt" style="margin-bottom:3px"><div class="bf" style="width:${x[1]}%;background:#6b6b6b"><span class="bv" style="color:#fff">2026-1: ${x[1].toFixed(1)}%</span></div></div><div class="bt"><div class="bf" style="width:${x[2].toFixed(0)}%;background:#2bd5c4"><span class="bv" style="color:#00403a">2026-2: ${x[2].toFixed(1)}%</span></div></div></div><span style="width:70px;text-align:right;font-weight:600;color:${d>=0?'#6dd56d':'#f07070'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)} pp</span></div>`}).join('')}
+      <div style="font-size:12px;color:#c5c5c5;margin-top:10px;line-height:1.6">De los ${n} evaluados, ${cmp.length} también tenían resultado en 2026-1: <strong style="color:#6dd56d">${up} mejoraron</strong>, <strong style="color:#f07070">${dn} bajaron</strong> y ${cmp.length-up-dn} se mantuvieron. Los ${n-cmp.length} restantes son ingresos posteriores a 2026-1.</div></div>
+    <div class="st"><span class="snum">3</span>KPIs generales</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:9px;margin-bottom:14px">
+      <div class="kpi"><div class="klbl">Evaluados</div><div class="kval kv-t">${n}</div><div class="ksub">con resultado líder</div></div>
+      <div class="kpi"><div class="klbl">Activos</div><div class="kval">${n-LIC}</div><div class="ksub">de ${TOTAL_LISTA}${LIC?' · '+LIC+' en licencia':''}</div></div>
+      <div class="kpi"><div class="klbl">Cesados</div><div class="kval kv-r">${CES2.length}</div><div class="ksub">en el ciclo</div></div>
+      <div class="kpi"><div class="klbl">Top Talent</div><div class="kval kv-t">${lids}</div><div class="ksub">cuadrante 9</div></div>
+      <div class="kpi"><div class="klbl">Zona atención</div><div class="kval kv-r">${zona}</div><div class="ksub">plan 45 días</div></div>
+    </div>
+    <div class="st"><span class="snum">4</span>Resultado por área</div>
+    <div class="card"><div class="g2" style="gap:16px">
+      <div><div style="font-size:13px;color:#2bd5c4;font-weight:500;margin-bottom:8px">MEJORES</div>${al.slice(0,6).map(r=>bar(r)).join('')}</div>
+      <div><div style="font-size:13px;color:#f07070;font-weight:500;margin-bottom:8px">MÁS BAJAS</div>${al.slice(-6).reverse().map(r=>bar(r)).join('')}</div>
+    </div><div style="font-size:11.5px;color:#999;margin-top:8px">Solo áreas con 3 o más colaboradores.</div></div>
+  `;
+}
+function renderNine2(){
+  const counts = {};
+  D2.forEach(p=>{counts[p[6]]=(counts[p[6]]||0)+1;});
+  const QORD=[[5,8,9],[2,6,7],[1,3,4]];
+  let ngHtml = '<div class="ng">';
+  QORD.forEach(row=>row.forEach(q=>{
+    const n = counts[q]||0;
+    ngHtml += `<div class="nc" style="background:${QCOLS[q]}" onclick="showQ2(${q})"><div class="nn">${n}</div><div class="nq">Q${q}</div></div>`;
+  }));
+  ngHtml += '</div>';
+  document.getElementById('p2').innerHTML = `
+    <div class="card" style="background:#0a1a18;border:1px solid #2bd5c4"><div style="font-size:14px;font-weight:600;color:#2bd5c4;margin-bottom:5px">① Nine Box 2026 - 2 — Toda la compañía (${D2.length})</div>
+      <div style="font-size:13px;color:#c5c5c5;line-height:1.6">Posiciona a cada colaborador según <strong style="color:#fff">objetivos</strong> (horizontal) y <strong style="color:#fff">competencias</strong> (vertical).</div>
+    </div>
+    <div class="st" style="margin-top:0"><span class="snum">2</span>Matriz interactiva</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <div style="flex-shrink:0">${ngHtml}</div>
+      <div class="qd" id="qdBox"><div style="font-size:14px;color:#c5c5c5">Selecciona un cuadrante para ver el detalle</div></div>
+    </div>`;
+}
+function renderCes2(){
+  const lab={'TERMINO DE CONTRATO':'TÉRMINO','RENUNCIA':'RENUNCIA','DESPIDO O DESTITUCIÓN':'DESPIDO'};
+  const mot = c=>lab[c[3]]||c[3];
+  const N = CES2.length, cn = k=>CES2.filter(c=>mot(c)===k).length;
+  const pc = k=>N?(cn(k)*100/N).toFixed(1)+'%':'0%';
+  const alta = CES2.filter(c=>c[2]>=80).length;
+  const rowsH = CES2.map((c,i)=>{const cat=getCat(c[2]);const m=mot(c);return `<tr><td style="color:#666">${i+1}</td><td>${c[0]}</td><td style="color:#c5c5c5">${c[1]}</td><td style="font-weight:500">${c[2]}%</td><td><span class="bdg ${cat.c}" style="font-size:11px">${cat.l}</span></td><td><span class="bdg ${m==='RENUNCIA'||m==='DESPIDO'?'bt-ces':'cat-req'}" style="font-size:11px">${m}</span></td></tr>`}).join('');
+  const bars = ['RENUNCIA','TÉRMINO','DESPIDO'].filter(k=>cn(k)>0).map(k=>`<div class="br"><span class="bl" style="width:160px">${k[0]+k.slice(1).toLowerCase()}</span><div class="bt"><div class="bf" style="width:${Math.max(8,cn(k)*100/N).toFixed(0)}%;background:${k==='TÉRMINO'?'#f5c06a':'#f07070'}"><span class="bv" style="color:#1a0a0a">${cn(k)}</span></div></div></div>`).join('');
+  document.getElementById('p3').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:9px;margin-bottom:14px">
+      <div class="kpi"><div class="klbl">Total cesados</div><div class="kval kv-r">${N}</div></div>
+      <div class="kpi"><div class="klbl">Top Talent cesado</div><div class="kval kv-r">${CES2.filter(c=>c[5]===9).length}</div></div>
+      <div class="kpi"><div class="klbl">Renuncia</div><div class="kval" style="color:#f07070">${pc('RENUNCIA')}</div></div>
+      <div class="kpi"><div class="klbl">Término</div><div class="kval kv-a">${pc('TÉRMINO')}</div></div>
+    </div>
+    <div class="g2">
+      <div><div class="st" style="margin-top:0"><span class="snum">1</span>Motivos</div>
+        <div class="card">${bars}</div>
+        ${alta?`<div style="background:#1a0808;border-left:3px solid #f07070;border-radius:0 7px 7px 0;padding:10px 14px;font-size:13px;color:#f07070;line-height:1.5"><strong>Alerta:</strong> ${alta} cesado${alta>1?'s':''} con resultado ≥80%.</div>`:''}
+      </div>
+      <div><div class="st" style="margin-top:0"><span class="snum">2</span>Listado completo</div>
+        <div class="card" style="padding:6px 8px;max-height:520px;overflow-y:auto"><table class="tbl"><thead><tr><th>#</th><th>Nombre</th><th>Área</th><th>%</th><th>Cat</th><th>Motivo</th></tr></thead><tbody>${rowsH}</tbody></table></div>
+      </div>
+    </div>`;
+}
+function renderVoz2(){
+  const tt = D2.filter(p=>p[6]===9).sort((a,b)=>b[3]-a[3]);
+  const mentores = new Set(tt.map(p=>p[9]).filter(x=>x));
+  const acc = [['🏆','Ceremonia de reconocimiento','Acto formal para reconocer públicamente a los Top Talent de esta edición.'],['📣','Mención en comunicación interna','Reconocimiento en los canales de comunicación interna de ISEG.'],['🎓','Curso Netzum','Acceso al curso Netzum como parte de su desarrollo.'],['🤝','Mentoría','Mentoring con los líderes de su área o jefes para seguir creciendo.'],['💰','Incrementos salariales','Incremento salarial para los Top Talent, según evaluación de Gerencia.']];
+  const fases = [['Mes 0','Asignación y kickoff','Cada Top Talent recibe como mentor a su líder directo o jefe de área. Cultura y DO envía la guía y agenda la primera sesión.'],['Meses 1–5','Sesiones mensuales de 60 min','Una sesión mensual: avance de objetivos, competencia a potenciar, retos del puesto y siguiente paso de carrera. Se registra un acuerdo por sesión.'],['Mes 3','Revisión intermedia','Cultura y DO verifica cumplimiento de sesiones y recoge feedback de mentor y mentee.'],['Mes 6','Cierre y evaluación','Balance del plan, resultado en la siguiente evaluación y decisión de continuidad o ascenso de responsabilidad.']];
+  document.getElementById('p5').innerHTML = `
+    <div class="st" style="margin-top:0"><span class="snum">1</span>Acciones para los Top Talent 2026 - 2 (${tt.length})</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-bottom:14px">${acc.map(a=>`<div class="kpi" style="text-align:left"><div style="font-size:22px">${a[0]}</div><div style="font-size:13px;font-weight:600;color:#fff;margin:4px 0">${a[1]}</div><div style="font-size:12px;color:#c5c5c5;line-height:1.5">${a[2]}</div></div>`).join('')}</div>
+    <div class="st"><span class="snum">2</span>Mentoría: Top Talent con sus líderes</div>
+    <div class="card"><div style="font-size:13px;color:#c5c5c5;line-height:1.6;margin-bottom:10px">Cada Top Talent recibe mentoring de su <strong style="color:#fff">líder directo o jefe de área</strong> (${mentores.size} líderes participan) para seguir creciendo. Duración: 6 meses.</div>
+      ${fases.map(f=>`<div class="sri"><strong style="color:#2bd5c4">${f[0]} · ${f[1]}</strong><span>${f[2]}</span></div>`).join('')}</div>
+    <div class="st"><span class="snum">3</span>Top Talent y su mentor</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center"><span style="font-size:12px;color:#c5c5c5">Filtrar:</span><button class="pbtn on" id="ttf0" onclick="filtroTT(0)">Todos (${tt.length})</button><button class="pbtn" id="ttf1" onclick="filtroTT(1)">Top Talent 2026-1: Sí (${tt.filter(p=>p[10]).length})</button></div>
+    <div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Colaborador</th><th>Cargo</th><th>Área</th><th>Resultado</th><th>Top Talent 2026-1</th><th>Mentor (líder)</th></tr></thead><tbody>${tt.map((p,i)=>`<tr data-prev="${p[10]?1:0}"><td style="color:#666">${i+1}</td><td>${p[0]}</td><td style="font-size:11px;color:#c5c5c5">${p[1]}</td><td style="font-size:11px;color:#c5c5c5">${p[2]}</td><td style="font-weight:500;color:#2bd5c4">${p[3]}%</td><td style="font-size:12px">${p[10]?'Sí':'-'}</td><td style="font-size:12px">${p[9]||'-'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function filtroTT(f){
+  document.getElementById('ttf0').classList.toggle('on',f===0);document.getElementById('ttf1').classList.toggle('on',f===1);
+  let k=0; document.querySelectorAll('#p5 tr[data-prev]').forEach(r=>{const show=f===0||r.dataset.prev==='1';r.style.display=show?'':'none';if(show){k++;r.firstElementChild.textContent=k;}});
+}
+function renderPlan2(){
+  const Z = ZONA, cnt = {};
+  Z.forEach(z=>z[5].forEach(c=>{cnt[c]=(cnt[c]||0)+1;}));
+  const gaps = Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  const mx = gaps.length?gaps[0][1]:1;
+  const steps = [['Reunión con líderes','Cultura y DO presenta a cada líder el caso de su colaborador y las brechas detectadas.'],['Firma de compromisos','Líder y colaborador firman metas concretas de mejora a 45 días.'],['Seguimiento 15-30-45','Tres revisiones: día 15, día 30 y día 45, con evidencias.'],['Validación del líder','El líder valida el avance por escrito en cada hito.'],['Decisión ejecutiva','Con la validación, Gerencia decide: continuidad, reubicación o salida.']];
+  document.getElementById('p4').innerHTML = `
+    <div class="card" style="background:#1a0f0f;border:1px solid #f07070"><div style="font-size:14px;font-weight:600;color:#f07070;margin-bottom:5px">Plan de 45 días · Zona de atención (${Z.length} colaboradores)</div><div style="font-size:12.5px;color:#c5c5c5;line-height:1.6">Vista de muestra, visible solo en tu usuario. Personas en cuadrantes 3 y 1.</div></div>
+    <div class="st"><span class="snum">1</span>Brecha por competencia</div>
+    <div class="card">${gaps.map(g=>`<div class="br"><span class="bl" style="width:190px">${g[0]}</span><div class="bt"><div class="bf" style="width:${(g[1]*100/mx).toFixed(0)}%;background:#f07070"><span class="bv" style="color:#3a1010">${g[1]} pers.</span></div></div></div>`).join('')}</div>
+    <div class="st"><span class="snum">2</span>Perfiles por brecha principal</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px">${gaps.slice(0,4).map(g=>{const ps=Z.filter(z=>z[5][0]===g[0]);return `<div class="kpi" style="text-align:left"><div style="font-size:13px;font-weight:600;color:#f5c06a">Brecha: ${g[0]}</div><div style="font-size:12px;color:#c5c5c5;margin-top:4px;line-height:1.6">${ps.length?ps.map(z=>z[0]+' <span style="color:#888">('+z[4]+'%)</span>').join('<br>'):'—'}</div></div>`}).join('')}</div>
+    <div class="st"><span class="snum">3</span>Proceso en 5 pasos</div>
+    <div class="card">${steps.map((t,i)=>`<div class="sri"><strong><span style="color:#f5c06a">${i+1}.</span> ${t[0]}</strong><span>${t[1]}</span></div>`).join('')}</div>
+    <div class="st"><span class="snum">4</span>Ficha de 3 dimensiones</div>
+    <div class="card" style="font-size:12.5px;color:#c5c5c5;line-height:1.7">Cada colaborador se sigue en: <strong style="color:#fff">1) Resultados</strong> (objetivos del puesto), <strong style="color:#fff">2) Competencias</strong> (brechas indicadas) y <strong style="color:#fff">3) Actitud y compromiso</strong> (cumplimiento del plan y de las reuniones).</div>
+    <div class="st"><span class="snum">5</span>Colaboradores</div>
+    <div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Colaborador</th><th>Cargo</th><th>Área</th><th>Líder</th><th>Resultado</th><th>Brechas</th></tr></thead><tbody>${Z.slice().sort((a,b)=>a[4]-b[4]).map(z=>`<tr><td>${z[0]}</td><td style="font-size:11px">${z[1]}</td><td style="font-size:11px">${z[2]}</td><td style="font-size:12px">${z[3]}</td><td style="color:#f07070;font-weight:500">${z[4]}%</td><td style="font-size:11px">${z[5].join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function showQ2(q){
+  const ppl = D2.filter(p=>p[6]===q).sort((a,b)=>b[3]-a[3]);
+  const col = QCOLS[q], box = document.getElementById('qdBox');
+  if(!ppl.length){ box.innerHTML = '<div style="font-size:14px;color:#c5c5c5">Sin colaboradores en este cuadrante.</div>'; return; }
+  box.innerHTML = `<div style="font-size:15px;font-weight:500;color:${col};margin-bottom:3px">Cuadrante ${q} — ${ppl.length} colaboradores</div>
+    <div style="font-size:12.5px;color:#c5c5c5;margin-bottom:10px">${QDESC[q]||''}</div>
+    <table class="tbl"><thead><tr><th>#</th><th>Nombre</th><th>Cargo</th><th>Área</th><th>Objetivos</th><th>Competencias</th><th>2026-1</th><th>Resultado</th></tr></thead>
+    <tbody>${ppl.map((p,i)=>`<tr><td style="color:#666">${i+1}</td><td>${p[0]}</td><td style="font-size:11px;color:#c5c5c5">${p[1]}</td><td style="font-size:11px;color:#c5c5c5">${p[2]}</td><td style="color:#bebebe">${p[4]}%</td><td style="color:#bebebe">${p[5]}%</td><td style="color:#bebebe">${p[8]==null?'-':p[8]+'%'}${p[8]!=null?(p[3]>p[8]+0.4?' <span style="color:#6dd56d">▲</span>':p[3]<p[8]-0.4?' <span style="color:#f07070">▼</span>':''):''}</td><td style="font-weight:500;color:${col}">${p[3]}%</td></tr>`).join('')}</tbody></table>`;
+}
+
+// Guarda la tarjeta "Escala de calificaciones" para reutilizarla en 2026-2
+(function(){
+  const probe = document.createElement('div'); document.body.appendChild(probe);
+  const keep = document.getElementById('p1'); renderDiagnosticoGeneral(true);
+  const h = keep.innerHTML; const i = h.indexOf('<div class="big">');
+  window.__ESCALA_HTML = i>0 ? h.slice(0,i) : ''; keep.innerHTML=''; probe.remove();
+})();
+if(ACCESO_PUBLICO){ entrar(); } else { document.getElementById('hsub').textContent='Acceso con contraseña'; }
+</script>
+</body>
+</html>
